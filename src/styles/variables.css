@@ -1,0 +1,37 @@
+:root {
+  /* Colour */
+  --cs-bg-primary: #f2ede4;
+  --cs-bg-secondary: #e7ded0;
+  --cs-white: #ffffff;
+  --cs-text-primary: #292820;
+  --cs-text-secondary: #82796d;
+  --cs-accent: #a58b6b;
+  --cs-border-subtle: #e5ded3;
+  --cs-border-strong: #cfc4b5;
+
+  /* Typography */
+  --cs-font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --cs-font-body: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Type scale (≈1.6) */
+  --cs-text-xs: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
+  --cs-text-sm: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);
+  --cs-text-base: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
+  --cs-text-md: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+  --cs-text-display: clamp(2.75rem, 2.1rem + 3vw, 4.75rem);
+  --cs-text-display-mobile: clamp(2.75rem, 12vw, 3.375rem);
+  --cs-text-section: clamp(2.25rem, 1.7rem + 2.2vw, 3.75rem);
+
+  /* Layout */
+  --cs-header-height: 5rem;
+  --cs-header-height-mobile: 4.5rem;
+  --cs-page-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --cs-page-gutter-mobile: 1.375rem;
+  --cs-radius: 2px;
+  --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cs-duration: 0.7s;
+  --cs-focus-ring: 0 0 0 2px var(--cs-bg-primary), 0 0 0 4px var(--cs-accent);
+
+  /* Motion */
+  --cs-anim-distance: 0.75rem;
+}

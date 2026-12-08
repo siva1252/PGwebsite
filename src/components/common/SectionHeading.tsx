@@ -1,0 +1,26 @@
+type SectionHeadingProps = {
+  lines: readonly string[]
+  as?: 'h2' | 'h3'
+  id?: string
+  className?: string
+}
+
+export function SectionHeading({
+  lines,
+  as: Tag = 'h2',
+  id,
+  className = '',
+}: SectionHeadingProps) {
+  return (
+    <Tag id={id} className={`cs-section-heading ${className}`.trim()}>
+      {lines.map((line, index) => (
+        <span
+          key={line}
+          className={`cs-section-heading__line cs-reveal cs-reveal-${index + 2}`}
+        >
+          {line}
+        </span>
+      ))}
+    </Tag>
+  )
+}
