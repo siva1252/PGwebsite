@@ -28,6 +28,9 @@
   --cs-page-gutter: clamp(1.25rem, 4vw, 4.5rem);
   --cs-page-gutter-mobile: 1.375rem;
   --cs-radius: 2px;
+  --cs-radius-media: 5px;
+  --cs-container: 1240px;
+  --cs-section-gutter: clamp(1.5rem, 5vw, 4.25rem);
   --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --cs-duration: 0.7s;
   --cs-focus-ring: 0 0 0 2px var(--cs-bg-primary), 0 0 0 4px var(--cs-accent);

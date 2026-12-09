@@ -13,12 +13,11 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Tag id={id} className={`cs-section-heading ${className}`.trim()}>
-      {lines.map((line, index) => (
-        <span
-          key={line}
-          className={`cs-section-heading__line cs-reveal cs-reveal-${index + 2}`}
-        >
-          {line}
+      {lines.map((line) => (
+        <span key={line} className="cs-line-mask">
+          <span className="cs-section-heading__line" data-reveal="line">
+            {line}
+          </span>
         </span>
       ))}
     </Tag>

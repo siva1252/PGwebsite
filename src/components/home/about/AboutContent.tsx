@@ -8,10 +8,21 @@ type AboutContentProps = {
 export function AboutContent({ className = '' }: AboutContentProps) {
   return (
     <div className={`cs-about-copy ${className}`.trim()}>
-      <SectionLabel className="cs-reveal cs-reveal-1">{aboutContent.storyLabel}</SectionLabel>
-      <h3 className="cs-about-copy__subhead cs-reveal cs-reveal-2">{aboutContent.storyHeading}</h3>
-      <p className="cs-body cs-about-copy__text cs-reveal cs-reveal-3">{aboutContent.storyPrimary}</p>
-      <p className="cs-body cs-about-copy__text cs-reveal cs-reveal-4">{aboutContent.storySecondary}</p>
+      <div data-about="copy">
+        <SectionLabel>{aboutContent.storyLabel}</SectionLabel>
+      </div>
+      <h3 className="cs-about-copy__subhead" data-about="copy">
+        {aboutContent.storyHeading}
+      </h3>
+      <p className="cs-body cs-about-copy__text cs-about-copy__text--lead" data-about="copy">
+        {aboutContent.storyPrimary}
+      </p>
+      <p className="cs-body cs-about-copy__text" data-about="copy">
+        {aboutContent.storySecondary}
+      </p>
+      <p className="cs-about-copy__location" data-about="copy">
+        {aboutContent.locationLine}
+      </p>
     </div>
   )
 }

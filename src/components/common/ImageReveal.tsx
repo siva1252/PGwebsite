@@ -3,6 +3,8 @@ import { useState } from 'react'
 type ImageRevealProps = {
   src?: string
   alt: string
+  width: number
+  height: number
   aspect?: 'portrait' | 'landscape'
   objectPosition?: string
   note?: string
@@ -12,6 +14,8 @@ type ImageRevealProps = {
 export function ImageReveal({
   src = '',
   alt,
+  width,
+  height,
   aspect = 'portrait',
   objectPosition = 'center',
   note,
@@ -21,17 +25,16 @@ export function ImageReveal({
   const showImage = Boolean(src) && !failed
 
   return (
-    <figure
-      className={`cs-image-reveal cs-image-reveal--${aspect} ${className}`.trim()}
-    >
-      <div className="cs-image-reveal__frame">
+    <figure className={`cs-image-reveal cs-image-reveal--${aspect} ${className}`.trim()}>
+      <div className="cs-image-reveal__frame" data-reveal="frame">
         {showImage ? (
           <img
             className="cs-image-reveal__image cs-media-cover"
+            data-reveal="image"
             src={src}
             alt={alt}
-            width={1200}
-            height={1500}
+            width={width}
+            height={height}
             loading="lazy"
             decoding="async"
             style={{ objectPosition }}

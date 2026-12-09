@@ -6,13 +6,10 @@ export function Hero() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) {
-      setReady(true)
-      return
-    }
-
-    const frame = requestAnimationFrame(() => setReady(true))
+    // Two frames so the hidden state is painted before the entrance transition starts.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setReady(true))
+    })
     return () => cancelAnimationFrame(frame)
   }, [])
 
