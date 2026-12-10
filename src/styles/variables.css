@@ -1,40 +1,45 @@
 :root {
-  /* Colour */
-  --cs-bg-primary: #f2ede4;
-  --cs-bg-secondary: #e7ded0;
+  /* Colour — warm parchment brand palette */
+  --cs-bg-primary: #f7f3ec;
+  --cs-bg-secondary: #efe8dc;
   --cs-white: #ffffff;
   --cs-text-primary: #292820;
-  --cs-text-secondary: #82796d;
+  /* Body copy; darker than the old #82796d so it passes WCAG AA on every background. */
+  --cs-text-secondary: #5f574c;
   --cs-accent: #a58b6b;
+  /* Buttons and links: white text on this is 5.3:1. */
+  --cs-accent-strong: #7a6143;
+  --cs-accent-hover: #654f35;
   --cs-border-subtle: #e5ded3;
   --cs-border-strong: #cfc4b5;
+  --cs-success: #2f6b3a;
+  --cs-error: #a3352b;
+  --cs-shadow: 0 1px 2px rgb(41 40 32 / 0.05), 0 8px 24px rgb(41 40 32 / 0.07);
+  --cs-shadow-lift: 0 2px 4px rgb(41 40 32 / 0.06), 0 16px 40px rgb(41 40 32 / 0.12);
 
   /* Typography */
   --cs-font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --cs-font-body: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  /* Type scale (≈1.6) */
-  --cs-text-xs: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
-  --cs-text-sm: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);
-  --cs-text-base: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
-  --cs-text-md: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
-  --cs-text-display: clamp(2.75rem, 2.1rem + 3vw, 4.75rem);
-  --cs-text-display-mobile: clamp(2.75rem, 12vw, 3.375rem);
-  --cs-text-section: clamp(2.25rem, 1.7rem + 2.2vw, 3.75rem);
+  /* Type scale — a large, easy-to-read base for every age group */
+  --cs-text-xs: 0.8125rem;
+  --cs-text-sm: 0.9375rem;
+  --cs-text-base: 1.0625rem;
+  --cs-text-md: 1.25rem;
+  --cs-text-lg: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --cs-text-section: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
+  --cs-text-display: clamp(2.875rem, 2rem + 4vw, 5.25rem);
 
   /* Layout */
-  --cs-header-height: 5rem;
-  --cs-header-height-mobile: 4.5rem;
-  --cs-page-gutter: clamp(1.25rem, 4vw, 4.5rem);
-  --cs-page-gutter-mobile: 1.375rem;
-  --cs-radius: 2px;
-  --cs-radius-media: 5px;
-  --cs-container: 1240px;
-  --cs-section-gutter: clamp(1.5rem, 5vw, 4.25rem);
-  --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --cs-duration: 0.7s;
-  --cs-focus-ring: 0 0 0 2px var(--cs-bg-primary), 0 0 0 4px var(--cs-accent);
+  --cs-header-height: 4.5rem;
+  --cs-gutter: clamp(1.25rem, 4vw, 3rem);
+  --cs-container: 1200px;
+  --cs-section-space: clamp(4rem, 3rem + 4vw, 7rem);
+  --cs-radius: 8px;
+  --cs-radius-lg: 14px;
+  --cs-tap: 3rem;
 
   /* Motion */
-  --cs-anim-distance: 0.75rem;
+  --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cs-duration: 0.25s;
 }

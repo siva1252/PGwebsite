@@ -7,7 +7,6 @@ Boutique-modern marketing site for Shree Lakshmi PG accommodation in Kharadi, Pu
 - Vite + React + TypeScript
 - Self-hosted Instrument Serif + DM Sans
 - Global CSS only: tokens in `src/styles/variables.css`, shared classes in `src/styles/global.css` (`cs-*`)
-- Components stay markup-only — no per-section CSS files
 
 ## Develop
 
@@ -23,6 +22,12 @@ npm run build
 npm run preview
 ```
 
-## Replace hero photography
+## Site structure
 
-Update `src/content/site.ts` → `heroMedia.src` (file lives in `public/`). Current `public/hob-1.webp` is temporary illustrative imagery only.
+- `/` — "Choose your PG": one card per PG.
+- `/pg/:slug` — one scrolling page per PG with Home, About, Residences, Facilities and Contact.
+
+All PG content (names, rooms, rent, facilities, food timings, photos) lives in `src/data/pgs.ts`.
+Add, remove or edit a PG there; no component changes needed. Contact numbers and email come from `.env.local` (see `.env.example`).
+
+Rent figures, the Ramanareddy PG and Sai Residency PG details, and all photographs are placeholders until the client confirms them.

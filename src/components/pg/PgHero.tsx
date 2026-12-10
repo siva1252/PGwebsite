@@ -1,0 +1,93 @@
+import { useId, useState, type FormEvent } from 'react'
+import { formatRent, lowestRent, type Pg } from '../../data/pgs'
+import { addDays, todayIso, type BookingPrefill } from '../../services/booking'
+import { Icon } from '../Icon'
+import { MaskedLine } from '../MaskedLine'
+
+export type StartBooking = (request: Omit<BookingPrefill, 'nonce'>) => void
+
+export function PgHero({ pg, onBook }: { pg: Pg; onBook: StartBooking }) {
+  const id = useId()
+  const [checkIn, setCheckIn] = useState('')
+  const [checkOut, setCheckOut] = useState('')
+  const [roomId, setRoomId] = useState(pg.rooms[0]?.id ?? '')
+
+  const changeCheckIn = (value: string) => {
+    setCheckIn(value)
+    if (checkOut && value && checkOut <= value) setCheckOut('')
+  }
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    onBook({ mode: 'stay', roomId, checkIn, checkOut })
+  }
+
+  return (
+    <section id="home" className="cs-hero" aria-labelledby={`${id}-title`} data-anim="hero">
+      <img
+        className="cs-hero__photo"
+        src={pg.hero.src}
+        alt={pg.hero.alt}
+        style={{ objectPosition: pg.hero.position }}
+        fetchPriority="high"
+        data-anim-photo
+      />
+      <div className="cs-hero__shade" aria-hidden="true" />
+
+      <div className="cs-hero__content">
+        <p className="cs-hero__place" data-anim-item>
+          <Icon name="pin" /> {pg.location}
+        </p>
+        <h1 id={`${id}-title`} className="cs-hero__title">
+          <MaskedLine>{pg.name}</MaskedLine>
+        </h1>
+        <p className="cs-hero__tagline" data-anim-item>
+          {pg.tagline}
+        </p>
+        <p className="cs-hero__price" data-anim-item>
+          Rooms from <strong>{formatRent(lowestRent(pg))}</strong> a month
+        </p>
+      </div>
+
+      <div className="cs-quickbar-wrap" data-anim-item>
+        <form className="cs-quickbar" onSubmit={submit} aria-label="Check room availability">
+          <label className="cs-quickbar__field">
+            <span className="cs-quickbar__label">Check-in</span>
+            <input
+              type="date"
+              min={todayIso()}
+              value={checkIn}
+              onChange={(event) => changeCheckIn(event.target.value)}
+            />
+          </label>
+          <label className="cs-quickbar__field">
+            <span className="cs-quickbar__label">Check-out</span>
+            <input
+              type="date"
+              min={checkIn ? addDays(checkIn, 1) : todayIso()}
+              value={checkOut}
+              onChange={(event) => setCheckOut(event.target.value)}
+            />
+          </label>
+          <label className="cs-quickbar__field">
+            <span className="cs-quickbar__label">Room type</span>
+            <select value={roomId} onChange={(event) => setRoomId(event.target.value)}>
+              {pg.rooms.map((room) => (
+                <option key={room.id} value={room.id}>
+                  {room.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="submit" className="cs-btn cs-btn--primary cs-quickbar__submit">
+            Check availability
+          </button>
+        </form>
+        <button type="button" className="cs-hero__visit" onClick={() => onBook({ mode: 'visit', roomId })}>
+          <span className="cs-hero__visit-lead">Want to see the PG first?</span> <strong>Schedule a visit</strong>
+          <Icon name="arrow" />
+        </button>
+      </div>
+    </section>
+  )
+}

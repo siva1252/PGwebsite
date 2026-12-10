@@ -146,12 +146,12 @@ export function createEnquiryHandler(config: MailConfig) {
 
     try {
       await transporter.sendMail({
-        from: { name: 'Shree Lakshmi PG Website', address: user! },
+        from: { name: 'PG Website Enquiry', address: user! },
         to,
         ...(email ? { replyTo: { name, address: email } } : {}),
         subject: `New enquiry: ${residence} · ${name}`,
         text: [
-          'New enquiry from the Shree Lakshmi PG website',
+          'New enquiry from the PG website',
           '',
           ...rows.map(([label, value]) => `${label}: ${value}`),
           '',

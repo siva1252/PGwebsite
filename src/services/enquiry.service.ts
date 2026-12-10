@@ -1,5 +1,5 @@
 import { contact } from '../data/contact'
-import { getPropertyBySlug } from '../data/properties'
+import { getPg } from '../data/pgs'
 import { normalizeIndianMobile, tidy, type EnquiryFields } from './enquiry.validation'
 
 /**
@@ -32,17 +32,21 @@ export type EnquiryResult =
 const TIMEOUT_MS = 20_000
 
 /** Builds the normalised payload. Call only with values that passed validation. */
-export function buildEnquiryPayload(values: EnquiryFields, honeypot = ''): EnquiryPayload {
+export function buildEnquiryPayload(
+  values: EnquiryFields,
+  honeypot = '',
+  roomName?: string,
+): EnquiryPayload {
   const email = values.email.trim()
-  const property = values.propertySlug ? getPropertyBySlug(values.propertySlug) : undefined
+  const pg = getPg(values.propertySlug)
   return {
     name: tidy(values.name),
     phone: normalizeIndianMobile(values.phone) ?? values.phone.trim(),
     ...(email ? { email } : {}),
-    ...(property
+    ...(pg
       ? {
-          propertySlug: property.slug,
-          propertyName: property.location ? `${property.name}, ${property.location}` : property.name,
+          propertySlug: pg.slug,
+          propertyName: roomName ? `${pg.name} · ${roomName}` : pg.name,
         }
       : {}),
     message: values.message.trim(),

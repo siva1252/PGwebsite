@@ -87,5 +87,5 @@ const server = createServer(async (req, res) => {
 })
 
 server.listen(PORT, () => {
-  console.log(`Shree Lakshmi PG running on http://localhost:${PORT}`)
+  console.log(`PG website running on http://localhost:${PORT}`)
 })
