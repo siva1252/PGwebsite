@@ -25,7 +25,7 @@ npm run preview
 ## Site structure
 
 - `/` — "Choose your PG": one card per PG.
-- `/pg/:slug` — one scrolling page per PG with Home, About, Residences, Facilities and Contact.
+- `/pg/:slug` — one scrolling page per PG: photo hero with a booking bar, room prices, then About, Facilities, Contact and the map.
 
 All PG content (names, rooms, rent, facilities, food timings, photos) lives in `src/data/pgs.ts`.
 Add, remove or edit a PG there; no component changes needed. Contact numbers and email come from `.env.local` (see `.env.example`).

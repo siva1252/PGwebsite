@@ -1,62 +1,89 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router'
+import { ScrollTrigger } from '../animations/gsap'
 import { usePageAnimation } from '../animations/usePageAnimation'
-import { PgAbout } from '../components/pg/PgAbout'
-import { PgBooking } from '../components/pg/PgBooking'
-import { PgFacilities } from '../components/pg/PgFacilities'
-import { MobileActions, PgFooter } from '../components/pg/PgFooter'
-import { PgHeader } from '../components/pg/PgHeader'
+import { WhatsAppFloat } from '../components/common/WhatsAppFloat'
+import { AboutSection } from '../components/home/about/AboutSection'
+import { ContactLocation } from '../components/home/contact/ContactLocation'
+import { ContactSection } from '../components/home/contact/ContactSection'
+import type { RoomRequest } from '../components/home/contact/EnquiryForm'
+import { FacilitiesSection } from '../components/home/facilities/FacilitiesSection'
+import { Footer } from '../components/home/footer/Footer'
+import { Header } from '../components/layout/Header'
 import { PgHero, type StartBooking } from '../components/pg/PgHero'
 import { PgRooms } from '../components/pg/PgRooms'
 import { formatRent, getPg, lowestRent, type Pg } from '../data/pgs'
 import { usePageMeta } from '../hooks/usePageMeta'
-import type { BookingPrefill } from '../services/booking'
+import { formatDate } from '../services/booking'
 
-/** `/pg/:slug` — one PG on one scrolling page: Home, About, Residences, Facilities, Contact. */
+/**
+ * `/pg/:slug` — one PG on one scrolling page: the photo hero with its booking
+ * bar, room prices, then About, Facilities, Contact and the map.
+ */
 export function PgPage() {
   const { slug } = useParams()
   const pg = getPg(slug)
-  // Keyed by slug so switching PG resets the form and selections.
+  // Keyed by slug so switching PG resets the form and every scroll animation.
   return pg ? <PgView key={pg.slug} pg={pg} /> : <NotFoundPage />
 }
 
-function PgView({ pg }: { pg: Pg }) {
-  const scope = useRef<HTMLDivElement>(null)
-  const [prefill, setPrefill] = useState<BookingPrefill | null>(null)
+/** Starts at the top, or at the section a shared link such as `/pg/x#facilities` names. */
+function useInitialScroll() {
+  const { hash } = useLocation()
 
-  usePageAnimation(scope, pg.slug)
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    if (!hash) return
+    // After pinned sections have measured themselves, so the offset is right.
+    const frame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+    // Only on arrival; in-page anchor clicks scroll natively.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+}
+
+/** The message a booking-bar or room-card request writes into the enquiry form. */
+function bookingMessage({ mode, checkIn, checkOut }: Parameters<StartBooking>[0]) {
+  if (mode === 'visit') return 'I would like to schedule a visit to see the PG. Please let me know a convenient time.'
+  if (checkIn && checkOut)
+    return `I would like to stay from ${formatDate(checkIn)} to ${formatDate(checkOut)}. Please confirm availability.`
+  if (checkIn) return `I would like to move in on ${formatDate(checkIn)}. Please confirm availability.`
+  return 'I would like to book this room. Please confirm availability.'
+}
+
+function PgView({ pg }: { pg: Pg }) {
+  const classicRef = useRef<HTMLDivElement>(null)
+  const [roomRequest, setRoomRequest] = useState<RoomRequest | null>(null)
+  useInitialScroll()
+  usePageAnimation(classicRef, pg.slug)
   usePageMeta({
     title: `${pg.name} | PG in ${pg.location}`,
-    description: `${pg.name}, ${pg.location}. ${pg.tagline}. Rooms from ${formatRent(lowestRent(pg))} a month. Book a stay or schedule a visit online.`,
+    description: `${pg.name}, ${pg.location}. ${pg.tagline}. Rooms from ${formatRent(lowestRent(pg))} a month, with meals and daily cleaning. Send an enquiry online.`,
   })
 
-  // A shared link such as /pg/x#facilities lands on that section; otherwise start at the top.
-  useEffect(() => {
-    const target = window.location.hash && document.getElementById(window.location.hash.slice(1))
-    if (target) target.scrollIntoView({ behavior: 'instant' })
-    else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [])
-
   const startBooking = useCallback<StartBooking>((request) => {
-    setPrefill({ ...request, nonce: Date.now() })
+    setRoomRequest({ roomId: request.roomId, message: bookingMessage(request), nonce: Date.now() })
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
   }, [])
 
   return (
-    <div ref={scope}>
-      <a className="cs-skip" href="#residences">
-        Skip to rooms
-      </a>
-      <PgHeader pg={pg} />
+    <div className="cs-shell">
+      <Header pg={pg} />
       <main>
-        <PgHero pg={pg} onBook={startBooking} />
-        <PgAbout pg={pg} />
-        <PgRooms pg={pg} onBook={startBooking} />
-        <PgFacilities pg={pg} />
-        <PgBooking pg={pg} prefill={prefill} />
+        <div ref={classicRef} className="cs-classic">
+          <PgHero pg={pg} onBook={startBooking} />
+          <PgRooms pg={pg} onBook={startBooking} />
+        </div>
+        <AboutSection pg={pg} />
+        <FacilitiesSection pg={pg} />
+        <ContactSection pg={pg} roomRequest={roomRequest} />
+        <ContactLocation pg={pg} />
       </main>
-      <PgFooter pg={pg} />
-      <MobileActions pg={pg} />
+      <Footer pg={pg} />
+      <WhatsAppFloat pg={pg} />
     </div>
   )
 }

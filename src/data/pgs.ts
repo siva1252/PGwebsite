@@ -52,7 +52,17 @@ const standardMeals: readonly MealTiming[] = [
   { meal: 'Dinner', days: 'Every day', time: '8:00 PM – 10:00 PM' },
 ]
 
-export type Photo = { src: string; alt: string; position?: string }
+export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const
+export type Weekday = (typeof WEEKDAYS)[number]
+
+export type Photo = {
+  src: string
+  alt: string
+  position?: string
+  /** Intrinsic size, used to reserve space before the image loads. */
+  width: number
+  height: number
+}
 
 export type Room = {
   id: string
@@ -79,26 +89,40 @@ export type Pg = {
   mapsQuery: string
   hero: Photo
   about: {
-    heading: string
-    paragraphs: readonly string[]
-    photo: Photo
+    /** Section heading, one entry per line. */
+    headingLines: readonly [string, string]
+    /** Two short paragraphs: the story, then what living there is like. */
+    paragraphs: readonly [string, string]
+    /** Optional line about what is nearby. */
+    nearby?: string
+    /** Tall photograph beside the story and a smaller one beneath it. */
+    photos: { main: Photo; detail: Photo }
   }
   /** Three short facts shown under About, e.g. { value: '2020', label: 'Running since' }. */
   facts: readonly { value: string; label: string }[]
   rooms: readonly Room[]
   facilities: readonly FacilityId[]
   meals: readonly MealTiming[]
+  /** Days non-vegetarian food is served; leave empty when it is not. */
+  nonVegDays: readonly Weekday[]
   /** Short notes under the food timings. */
   mealNotes: readonly string[]
   /** Plain house rules / good-to-know points. */
   goodToKnow: readonly string[]
+  /** Caption under the map when it pins an area or landmark rather than the building. */
+  mapNote?: string
 }
 
-const photo = (src: string, alt: string, position?: string): Photo => ({
+const photo = (src: string, alt: string, position?: string, width = 1400, height = 934): Photo => ({
   src,
   alt: `${alt} (sample photo)`,
   position,
+  width,
+  height,
 })
+
+/** Portrait photographs used in the About section. */
+const portrait = (src: string, alt: string, position?: string) => photo(src, alt, position, 1400, 2100)
 
 export const pgs: readonly Pg[] = [
   {
@@ -108,14 +132,18 @@ export const pgs: readonly Pg[] = [
     location: 'Pune, Maharashtra',
     address: 'Pune, Maharashtra',
     mapsQuery: 'Pune, Maharashtra',
+    mapNote: 'The map shows the area. Call us for exact directions.',
     hero: photo('/images/properties/pg-02-main.webp', 'Bright bedroom with a wooden bed and ceiling fan'),
     about: {
-      heading: 'A calm, clean place to live',
+      headingLines: ['A calm, clean place', 'to call home.'],
       paragraphs: [
         'Ramanareddy PG is a family-run home for students and working professionals in Pune. Rooms are bright and airy, food is cooked fresh every day, and the building is looked after daily.',
         'Come and see the rooms before you decide. We are happy to show you around.',
       ],
-      photo: photo('/images/properties/pg-02-secondary.webp', 'Bedroom with an armchair and wooden floor'),
+      photos: {
+        main: portrait('/images/properties/pg-02-main.webp', 'Bright bedroom with a wooden bed and ceiling fan', '40% center'),
+        detail: portrait('/images/properties/pg-02-secondary.webp', 'Bedroom with an armchair and wooden floor'),
+      },
     },
     facts: [
       { value: '3', label: 'Room types' },
@@ -153,6 +181,7 @@ export const pgs: readonly Pg[] = [
     ],
     facilities: ['meals', 'wifi', 'laundry', 'cleaning', 'cctv', 'water', 'hotWater', 'storage', 'powerBackup', 'parking'],
     meals: standardMeals,
+    nonVegDays: ['Wednesday', 'Sunday'],
     mealNotes: ['Menu changes every day', 'Vegetarian food; non-veg on Wednesday and Sunday'],
     goodToKnow: [
       'Rent is paid monthly',
@@ -167,19 +196,24 @@ export const pgs: readonly Pg[] = [
     location: 'Pune, Maharashtra',
     address: 'Near Ganga Constella Society, Kharadi, Pune, Maharashtra – 411014',
     mapsQuery: 'Ganga Constella Society, Kharadi, Pune 411014',
+    mapNote: 'Map shows Ganga Constella Society — the residence is nearby.',
     hero: photo('/images/properties/pg-01-main.webp', 'Bright bedroom with sheer curtains'),
     about: {
-      heading: 'More than a room — a place that feels right',
+      headingLines: ['A place built around', 'comfortable living.'],
       paragraphs: [
-        'Since 2020, Shree Lakshmi PG has been home to students and working professionals in Pune.',
-        'Daily meals, clean shared spaces and CCTV on every floor take care of the everyday, so you can focus on work or study.',
+        'Since 2020, Shree Lakshmi PG has been providing accommodation for students and working professionals in Kharadi, Pune.',
+        'Owned and managed by Pawan Reddy, Shree Lakshmi PG focuses on comfortable accommodation, thoughtfully managed everyday facilities and a welcoming living environment.',
       ],
-      photo: photo('/images/properties/pg-01-secondary.webp', 'Room with a sofa and large windows'),
+      nearby: 'Conveniently located near EON IT Park, World Trade Center Pune and Global Business Hub.',
+      photos: {
+        main: portrait('/images/about-main.webp', 'Bright bedroom with white bedding beneath a daylit window', 'center 62%'),
+        detail: portrait('/images/about-detail.webp', 'Sunlit lounge with a cream sofa and round wooden table', 'center 58%'),
+      },
     },
     facts: [
-      { value: '2020', label: 'Running since' },
-      { value: '2', label: 'Meals a day' },
-      { value: 'Daily', label: 'Cleaning' },
+      { value: '2020', label: 'Established' },
+      { value: 'Pawan Reddy', label: 'Owned & managed by' },
+      { value: 'CCTV coverage on every floor and in common spaces.', label: 'Privacy & security' },
     ],
     rooms: [
       {
@@ -203,6 +237,7 @@ export const pgs: readonly Pg[] = [
     ],
     facilities: ['meals', 'laundry', 'cleaning', 'cctv', 'water', 'fridge', 'hotWater', 'kitchen', 'storage'],
     meals: standardMeals,
+    nonVegDays: ['Wednesday', 'Sunday'],
     mealNotes: [
       'Breakfast and dinner menus change every day',
       'Dinner: chapati, rice, dal, curry, pickle and salad',
@@ -221,14 +256,18 @@ export const pgs: readonly Pg[] = [
     location: 'Pune, Maharashtra',
     address: 'Pune, Maharashtra',
     mapsQuery: 'Pune, Maharashtra',
+    mapNote: 'The map shows the area. Call us for exact directions.',
     hero: photo('/images/properties/pg-03-main.webp', 'Modern bedroom with a wooden bed and string lights'),
     about: {
-      heading: 'Simple, modern and close to work',
+      headingLines: ['Simple, modern and', 'close to work.'],
       paragraphs: [
         'Sai Residency PG offers modern, well-kept rooms for students and working professionals in Pune.',
         'Fast Wi-Fi, power backup and fresh meals mean you can settle in from day one.',
       ],
-      photo: photo('/images/properties/pg-03-secondary.webp', 'Neatly made bed with soft pillows'),
+      photos: {
+        main: portrait('/images/properties/pg-03-main.webp', 'Modern bedroom with a wooden bed and string lights', '45% center'),
+        detail: portrait('/images/properties/pg-03-secondary.webp', 'Neatly made bed with soft pillows'),
+      },
     },
     facts: [
       { value: '3', label: 'Room types' },
@@ -266,6 +305,7 @@ export const pgs: readonly Pg[] = [
     ],
     facilities: ['meals', 'wifi', 'laundry', 'cleaning', 'cctv', 'water', 'fridge', 'hotWater', 'powerBackup', 'parking'],
     meals: standardMeals,
+    nonVegDays: [],
     mealNotes: ['Menu changes every day', 'Tell us about any food preferences when you join'],
     goodToKnow: [
       'Rent is paid monthly',

@@ -23,28 +23,28 @@ export function PgHero({ pg, onBook }: { pg: Pg; onBook: StartBooking }) {
   }
 
   return (
-    <section id="home" className="cs-hero" aria-labelledby={`${id}-title`} data-anim="hero">
+    <section id="home" className="cs-cover" aria-labelledby={`${id}-title`} data-anim="hero">
       <img
-        className="cs-hero__photo"
+        className="cs-cover__photo"
         src={pg.hero.src}
         alt={pg.hero.alt}
         style={{ objectPosition: pg.hero.position }}
         fetchPriority="high"
         data-anim-photo
       />
-      <div className="cs-hero__shade" aria-hidden="true" />
+      <div className="cs-cover__shade" aria-hidden="true" />
 
-      <div className="cs-hero__content">
-        <p className="cs-hero__place" data-anim-item>
+      <div className="cs-cover__content">
+        <p className="cs-cover__place" data-anim-item>
           <Icon name="pin" /> {pg.location}
         </p>
-        <h1 id={`${id}-title`} className="cs-hero__title">
+        <h1 id={`${id}-title`} className="cs-cover__title">
           <MaskedLine>{pg.name}</MaskedLine>
         </h1>
-        <p className="cs-hero__tagline" data-anim-item>
+        <p className="cs-cover__tagline" data-anim-item>
           {pg.tagline}
         </p>
-        <p className="cs-hero__price" data-anim-item>
+        <p className="cs-cover__price" data-anim-item>
           Rooms from <strong>{formatRent(lowestRent(pg))}</strong> a month
         </p>
       </div>
@@ -83,8 +83,8 @@ export function PgHero({ pg, onBook }: { pg: Pg; onBook: StartBooking }) {
             Check availability
           </button>
         </form>
-        <button type="button" className="cs-hero__visit" onClick={() => onBook({ mode: 'visit', roomId })}>
-          <span className="cs-hero__visit-lead">Want to see the PG first?</span> <strong>Schedule a visit</strong>
+        <button type="button" className="cs-cover__visit" onClick={() => onBook({ mode: 'visit', roomId })}>
+          <span className="cs-cover__visit-lead">Want to see the PG first?</span> <strong>Schedule a visit</strong>
           <Icon name="arrow" />
         </button>
       </div>

@@ -1,0 +1,209 @@
+/*
+ * Chooser page ( / ) and the not-found page. These keep their own lighter
+ * palette and larger controls, so every rule is scoped under `.cs-chooser`
+ * and the PG pages (global.css) are never affected.
+ */
+
+.cs-chooser {
+  --cs-bg-primary: #f7f3ec;
+  --cs-bg-secondary: #efe8dc;
+  --cs-text-secondary: #5f574c;
+  --cs-accent-strong: #7a6143;
+  --cs-accent-hover: #654f35;
+  --cs-shadow: 0 1px 2px rgb(41 40 32 / 0.05), 0 8px 24px rgb(41 40 32 / 0.07);
+  --cs-shadow-lift: 0 2px 4px rgb(41 40 32 / 0.06), 0 16px 40px rgb(41 40 32 / 0.12);
+  --cs-text-xs: 0.8125rem;
+  --cs-text-sm: 0.9375rem;
+  --cs-text-base: 1.0625rem;
+  --cs-text-md: 1.25rem;
+  --cs-gutter: clamp(1.25rem, 4vw, 3rem);
+  --cs-radius: 8px;
+  --cs-radius-lg: 14px;
+  --cs-tap: 3rem;
+  --cs-duration: 0.25s;
+
+  font-size: var(--cs-text-base);
+  line-height: 1.65;
+}
+
+.cs-chooser :focus-visible {
+  outline: 3px solid var(--cs-accent);
+  outline-offset: 3px;
+}
+
+.cs-icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
+.cs-chooser .cs-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: var(--cs-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs-accent-strong);
+}
+
+.cs-line-mask__text {
+  display: block;
+}
+
+.cs-chooser .cs-btn {
+  gap: 0.5rem;
+  min-height: var(--cs-tap);
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--cs-radius);
+  font-size: var(--cs-text-base);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cs-chooser .cs-btn--primary {
+  background: var(--cs-accent-strong);
+  color: var(--cs-white);
+}
+
+.cs-chooser .cs-btn--primary:hover {
+  background: var(--cs-accent-hover);
+}
+
+.cs-chooser {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2rem var(--cs-gutter);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--cs-white) 0%, transparent 60%),
+    var(--cs-bg-primary);
+}
+
+.cs-chooser__panel {
+  width: 100%;
+  max-width: 34rem;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid var(--cs-border-subtle);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-white);
+  box-shadow: var(--cs-shadow-lift);
+  text-align: center;
+}
+
+.cs-chooser__title {
+  font-family: var(--cs-font-display);
+  font-size: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.cs-chooser__lead {
+  margin: 0.75rem auto 2rem;
+  max-width: 26rem;
+  color: var(--cs-text-secondary);
+  font-size: var(--cs-text-md);
+}
+
+.cs-chooser__list {
+  display: grid;
+  gap: 0.875rem;
+  text-align: left;
+}
+
+.cs-pg-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  padding-right: 1.25rem;
+  border: 1.5px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-white);
+  text-decoration: none;
+  transition:
+    border-color var(--cs-duration) var(--cs-ease),
+    box-shadow var(--cs-duration) var(--cs-ease),
+    transform var(--cs-duration) var(--cs-ease);
+}
+
+.cs-pg-option:hover {
+  border-color: var(--cs-accent-strong);
+  box-shadow: var(--cs-shadow);
+  transform: translateY(-2px);
+}
+
+.cs-pg-option__frame {
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--cs-radius);
+}
+
+.cs-pg-option__photo {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+}
+
+.cs-pg-option__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-pg-option__name {
+  font-size: var(--cs-text-md);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cs-pg-option__meta {
+  color: var(--cs-text-secondary);
+  font-size: var(--cs-text-sm);
+}
+
+.cs-pg-option__arrow {
+  color: var(--cs-accent-strong);
+  transition: transform var(--cs-duration) var(--cs-ease);
+}
+
+.cs-pg-option:hover .cs-pg-option__arrow {
+  transform: translateX(4px);
+}
+
+.cs-chooser__help {
+  margin-top: 1.75rem;
+  color: var(--cs-text-secondary);
+  font-size: var(--cs-text-sm);
+}
+
+.cs-chooser__help a {
+  color: var(--cs-accent-strong);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .cs-pg-option {
+    gap: 0.75rem;
+    padding: 0.625rem;
+    padding-right: 0.75rem;
+  }
+
+  .cs-pg-option__photo {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .cs-pg-option__name {
+    font-size: var(--cs-text-base);
+  }
+}
+
+.cs-chooser__panel > .cs-btn {
+  margin-top: 0.5rem;
+}
