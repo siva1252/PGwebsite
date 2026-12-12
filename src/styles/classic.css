@@ -21,10 +21,11 @@
   --cs-text-section: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
   --cs-text-display: clamp(2.875rem, 2rem + 4vw, 5.25rem);
   --cs-gutter: clamp(1.25rem, 4vw, 3rem);
-  --cs-container: 1200px;
+  --cs-container: 1240px;
   --cs-section-space: clamp(4rem, 3rem + 4vw, 7rem);
-  --cs-radius: 8px;
-  --cs-radius-lg: 14px;
+  /* Same square corners as the rest of the site. */
+  --cs-radius: 2px;
+  --cs-radius-lg: 5px;
   --cs-tap: 3rem;
   --cs-duration: 0.25s;
 
@@ -150,7 +151,7 @@
 }
 
 .cs-classic .cs-btn--primary {
-  background: var(--cs-accent-strong);
+  background: var(--cs-text-primary);
   color: var(--cs-white);
 }
 
@@ -192,7 +193,7 @@
   position: relative;
   display: grid;
   align-content: end;
-  min-height: min(92vh, 56rem);
+  min-height: min(88vh, 50rem);
   padding: calc(var(--cs-header-height) + 3rem) var(--cs-gutter) clamp(2rem, 5vw, 3.5rem);
   color: var(--cs-white);
   isolation: isolate;
@@ -220,22 +221,16 @@
 .cs-classic .cs-cover__content {
   width: 100%;
   max-width: var(--cs-container);
-  margin: 0 auto clamp(2rem, 5vw, 3rem);
-  text-align: center;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .cs-classic .cs-cover__place {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin-bottom: 1rem;
-  font-size: var(--cs-text-sm);
+  margin: 0 0 0.5rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .cs-classic .cs-cover__title {
+  margin: 0;
   font-family: var(--cs-font-display);
   font-size: var(--cs-text-display);
   font-weight: 400;
@@ -245,22 +240,21 @@
 }
 
 .cs-classic .cs-cover__tagline {
-  margin-top: 1rem;
+  margin: 0.85rem 0 0;
   font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
 }
 
 .cs-classic .cs-cover__price {
-  margin-top: 0.5rem;
+  margin: 0.25rem 0 0;
   font-size: var(--cs-text-base);
-  opacity: 0.92;
 }
 
 .cs-classic .cs-quickbar-wrap {
   display: grid;
-  justify-items: center;
-  gap: 0.875rem;
+  justify-items: start;
+  gap: 0.5rem;
   width: 100%;
-  max-width: 64rem;
+  max-width: var(--cs-container);
   margin-inline: auto;
 }
 
@@ -343,14 +337,10 @@
   align-items: center;
   gap: 0.5rem;
   min-height: var(--cs-tap);
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0;
   border: 0;
-  border-radius: var(--cs-radius);
-  background: rgb(30 28 22 / 0.35);
   color: var(--cs-white);
   font-size: var(--cs-text-sm);
-  backdrop-filter: blur(4px);
-  transition: background-color var(--cs-duration) var(--cs-ease);
 }
 
 @media (max-width: 480px) {
@@ -364,7 +354,8 @@
 }
 
 .cs-classic .cs-cover__visit:hover {
-  background: rgb(30 28 22 / 0.55);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .cs-classic .cs-cover__visit .cs-icon {
@@ -447,84 +438,154 @@
 /* Rooms                                                                      */
 /* ========================================================================== */
 
+.cs-classic .cs-rooms-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.cs-classic .cs-rooms-head .cs-heading {
+  margin: 0;
+}
+
+.cs-classic .cs-rooms-head__intro {
+  max-width: 25rem;
+  margin: 0;
+  color: var(--cs-text-secondary);
+}
+
 .cs-classic .cs-rooms {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.25rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  scroll-margin-top: 6rem;
 }
 
 .cs-classic .cs-rooms--2 {
-  max-width: 52rem;
-  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Positions the details button, whose hit area covers the whole room. */
 .cs-classic .cs-room {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--cs-radius-lg);
-  background: var(--cs-white);
-  box-shadow: var(--cs-shadow);
-  transition:
-    box-shadow var(--cs-duration) var(--cs-ease),
-    transform var(--cs-duration) var(--cs-ease);
-}
-
-.cs-classic .cs-room:hover {
-  box-shadow: var(--cs-shadow-lift);
-  transform: translateY(-3px);
+  position: relative;
 }
 
 .cs-classic .cs-room__frame {
   overflow: hidden;
+  border-radius: var(--cs-radius);
+  background: var(--cs-border-subtle);
 }
 
 .cs-classic .cs-room__photo {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-.cs-classic .cs-room__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.5rem;
+.cs-classic .cs-rooms--2 .cs-room__photo {
+  aspect-ratio: 3 / 2;
 }
 
-.cs-classic .cs-room__sharing {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--cs-accent-strong);
-  font-size: var(--cs-text-sm);
-  font-weight: 600;
+.cs-classic .cs-room__body {
+  padding-top: 1rem;
 }
 
 .cs-classic .cs-room__name {
-  margin-top: 0.375rem;
-  font-size: var(--cs-text-lg);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.cs-classic .cs-room__summary {
-  flex: 1;
-  margin-top: 0.5rem;
-  color: var(--cs-text-secondary);
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .cs-classic .cs-room__price {
-  margin: 1.25rem 0;
+  margin: 0.125rem 0 0;
   color: var(--cs-text-secondary);
 }
 
 .cs-classic .cs-room__price strong {
   color: var(--cs-text-primary);
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.cs-classic .cs-room__summary {
+  max-width: 36ch;
+  margin: 0.5rem 0 0;
+  color: var(--cs-text-secondary);
+  font-size: var(--cs-text-sm);
+  line-height: 1.55;
+}
+
+.cs-classic .cs-room__more {
+  margin-top: 0.75rem;
+  font-size: var(--cs-text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--cs-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.cs-classic .cs-room__more::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.cs-classic .cs-room:hover .cs-room__more {
+  text-decoration-color: currentColor;
+}
+
+.cs-classic .cs-room__more:focus-visible {
+  outline: none;
+}
+
+.cs-classic .cs-room__more:focus-visible::after {
+  outline: 2px solid var(--cs-accent-strong);
+  outline-offset: 6px;
+}
+
+.cs-classic .cs-rooms-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.cs-classic .cs-rooms-foot__note {
+  margin: 0;
+  color: var(--cs-text-secondary);
+  font-size: var(--cs-text-xs);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-classic .cs-room--extra {
+    animation: cs-room-in 0.45s var(--cs-ease);
+  }
+}
+
+@keyframes cs-room-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 700px) {
+  .cs-classic .cs-rooms,
+  .cs-classic .cs-rooms--2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-classic .cs-rooms-foot .cs-btn {
+    width: 100%;
+  }
 }
 
 /* Room details dialog */

@@ -5,6 +5,8 @@
  *
  * PLACEHOLDERS TO CONFIRM WITH THE CLIENT BEFORE GOING LIVE:
  *  - Every `price` (monthly rent) is a sample figure.
+ *  - The `single-attached`, `two-attached` and `large-single` rooms are samples that
+ *    show how "Show more rooms" works. Replace or delete them.
  *  - Ramanareddy PG and Sai Residency PG addresses, facts and facility lists
  *    are samples. Shree Lakshmi PG's address, rooms, meals and facilities are
  *    the client-confirmed details from the earlier site.
@@ -98,8 +100,9 @@ export type Pg = {
     /** Tall photograph beside the story and a smaller one beneath it. */
     photos: { main: Photo; detail: Photo }
   }
-  /** Three short facts shown under About, e.g. { value: '2020', label: 'Running since' }. */
+  /** Three plain facts shown under About, e.g. { label: 'Food', value: 'Breakfast and dinner every day.' }. */
   facts: readonly { value: string; label: string }[]
+  /** The first three are always shown; the rest sit behind "Show more rooms". */
   rooms: readonly Room[]
   facilities: readonly FacilityId[]
   meals: readonly MealTiming[]
@@ -121,8 +124,6 @@ const photo = (src: string, alt: string, position?: string, width = 1400, height
   height,
 })
 
-/** Portrait photographs used in the About section. */
-const portrait = (src: string, alt: string, position?: string) => photo(src, alt, position, 1400, 2100)
 
 export const pgs: readonly Pg[] = [
   {
@@ -135,20 +136,20 @@ export const pgs: readonly Pg[] = [
     mapNote: 'The map shows the area. Call us for exact directions.',
     hero: photo('/images/properties/pg-02-main.webp', 'Bright bedroom with a wooden bed and ceiling fan'),
     about: {
-      headingLines: ['A calm, clean place', 'to call home.'],
+      headingLines: ['A family-run PG', 'in Pune.'],
       paragraphs: [
-        'Ramanareddy PG is a family-run home for students and working professionals in Pune. Rooms are bright and airy, food is cooked fresh every day, and the building is looked after daily.',
-        'Come and see the rooms before you decide. We are happy to show you around.',
+        'Students and working professionals stay with us. The food is cooked fresh every day, and the rooms and common areas are cleaned daily.',
+        'Come and see the rooms before you decide. We will show you around.',
       ],
       photos: {
-        main: portrait('/images/properties/pg-02-main.webp', 'Bright bedroom with a wooden bed and ceiling fan', '40% center'),
-        detail: portrait('/images/properties/pg-02-secondary.webp', 'Bedroom with an armchair and wooden floor'),
+        main: photo('/images/rooms/room-window-fan.webp', 'Bedroom with a window, wooden bed and ceiling fan', undefined, 1400, 1050),
+        detail: photo('/images/facilities/mess-serving.webp', 'Home-cooked dishes carried on a steel tray', 'center 60%', 1000, 1500),
       },
     },
     facts: [
-      { value: '3', label: 'Room types' },
-      { value: '2', label: 'Meals a day' },
-      { value: '24×7', label: 'CCTV security' },
+      { label: 'Food', value: 'Breakfast and dinner every day, and lunch on weekends.' },
+      { label: 'Security', value: 'CCTV cameras on every floor.' },
+      { label: 'Visiting', value: 'Any day, between 10 AM and 7 PM.' },
     ],
     rooms: [
       {
@@ -158,7 +159,7 @@ export const pgs: readonly Pg[] = [
         price: 12000,
         summary: 'Your own private room with a bed, desk and cupboard.',
         includes: ['Bed with mattress', 'Study table and chair', 'Cupboard', 'Breakfast and dinner'],
-        photo: photo('/images/properties/pg-01-hero-3.webp', 'Private room with a bed and cupboard'),
+        photo: photo('/images/rooms/room-bookshelf.webp', 'Private room with a bed and an open shelf'),
       },
       {
         id: 'two-sharing',
@@ -174,9 +175,36 @@ export const pgs: readonly Pg[] = [
         name: 'Three Sharing',
         sharing: 3,
         price: 6500,
-        summary: 'The best-value option: a spacious room shared by three.',
+        summary: 'A bigger room shared by three, at the lowest rent.',
         includes: ['Separate bed for each', 'Personal storage rack', 'Breakfast and dinner', 'Daily cleaning'],
-        photo: photo('/hob-1.webp', 'Spacious shared room with beds and desks'),
+        photo: photo('/hob-1.webp', 'Shared room with beds and desks', undefined, 1200, 900),
+      },
+      {
+        id: 'single-attached',
+        name: 'Single, Attached Bath',
+        sharing: 1,
+        price: 14000,
+        summary: 'A private room with its own washroom.',
+        includes: ['Private washroom', 'Bed with mattress', 'Cupboard', 'Breakfast and dinner'],
+        photo: photo('/images/rooms/room-tiled-fan.webp', 'Tiled room with a bed and a standing fan'),
+      },
+      {
+        id: 'two-attached',
+        name: 'Two Sharing, Attached Bath',
+        sharing: 2,
+        price: 10000,
+        summary: 'A room for two with a washroom you share only with your roommate.',
+        includes: ['Private washroom', 'Separate bed for each', 'Personal cupboard', 'Breakfast and dinner'],
+        photo: photo('/images/facilities/rooms-twin-2.webp', 'Room with two beds and a window'),
+      },
+      {
+        id: 'large-single',
+        name: 'Large Single Room',
+        sharing: 1,
+        price: 13500,
+        summary: 'A private room with extra space to sit and work.',
+        includes: ['Bed with mattress', 'Armchair', 'Cupboard', 'Breakfast and dinner'],
+        photo: photo('/images/properties/pg-02-secondary.webp', 'Large room with a bed, cupboard and armchair', undefined, 900, 676),
       },
     ],
     facilities: ['meals', 'wifi', 'laundry', 'cleaning', 'cctv', 'water', 'hotWater', 'storage', 'powerBackup', 'parking'],
@@ -199,21 +227,21 @@ export const pgs: readonly Pg[] = [
     mapNote: 'Map shows Ganga Constella Society — the residence is nearby.',
     hero: photo('/images/properties/pg-01-main.webp', 'Bright bedroom with sheer curtains'),
     about: {
-      headingLines: ['A place built around', 'comfortable living.'],
+      headingLines: ['In Kharadi', 'since 2020.'],
       paragraphs: [
-        'Since 2020, Shree Lakshmi PG has been providing accommodation for students and working professionals in Kharadi, Pune.',
-        'Owned and managed by Pawan Reddy, Shree Lakshmi PG focuses on comfortable accommodation, thoughtfully managed everyday facilities and a welcoming living environment.',
+        'Pawan Reddy owns and manages Shree Lakshmi PG. Students and working professionals have been staying here since 2020.',
+        'Everyone gets their own bed and storage rack. Breakfast and dinner are included, and there is a kitchen if you want to cook for yourself.',
       ],
-      nearby: 'Conveniently located near EON IT Park, World Trade Center Pune and Global Business Hub.',
+      nearby: 'EON IT Park, World Trade Center Pune and Global Business Hub are nearby.',
       photos: {
-        main: portrait('/images/about-main.webp', 'Bright bedroom with white bedding beneath a daylit window', 'center 62%'),
-        detail: portrait('/images/about-detail.webp', 'Sunlit lounge with a cream sofa and round wooden table', 'center 58%'),
+        main: photo('/images/about-main.webp', 'Bedroom with white bedding beneath a window', 'center 62%', 1400, 2100),
+        detail: photo('/images/facilities/mess-dinner.webp', 'Dinner plate with roti, rice and dal', '60% center', 1400, 788),
       },
     },
     facts: [
-      { value: '2020', label: 'Established' },
-      { value: 'Pawan Reddy', label: 'Owned & managed by' },
-      { value: 'CCTV coverage on every floor and in common spaces.', label: 'Privacy & security' },
+      { label: 'Food', value: 'Breakfast and dinner every day, and lunch on weekends.' },
+      { label: 'Security', value: 'CCTV cameras on every floor and in common spaces.' },
+      { label: 'Washrooms', value: 'Two washrooms and two toilets in each flat.' },
     ],
     rooms: [
       {
@@ -232,7 +260,7 @@ export const pgs: readonly Pg[] = [
         price: 7000,
         summary: 'A larger shared room for three, at a lower monthly rent.',
         includes: ['Individual bed', 'Personal storage rack', 'Breakfast and dinner', 'Daily cleaning'],
-        photo: photo('/images/facilities/rooms-twin-2.webp', 'Daylit shared bedroom'),
+        photo: photo('/hob-1.webp', 'Shared room with beds and desks', undefined, 1200, 900),
       },
     ],
     facilities: ['meals', 'laundry', 'cleaning', 'cctv', 'water', 'fridge', 'hotWater', 'kitchen', 'storage'],
@@ -259,20 +287,20 @@ export const pgs: readonly Pg[] = [
     mapNote: 'The map shows the area. Call us for exact directions.',
     hero: photo('/images/properties/pg-03-main.webp', 'Modern bedroom with a wooden bed and string lights'),
     about: {
-      headingLines: ['Simple, modern and', 'close to work.'],
+      headingLines: ['Rooms for people', 'working in Pune.'],
       paragraphs: [
-        'Sai Residency PG offers modern, well-kept rooms for students and working professionals in Pune.',
-        'Fast Wi-Fi, power backup and fresh meals mean you can settle in from day one.',
+        'Sai Residency PG is for working professionals and students. Every room has Wi-Fi, and power backup keeps the lights and fans on.',
+        'Meals are cooked fresh and the menu changes every day. Tell us about any food preferences when you join.',
       ],
       photos: {
-        main: portrait('/images/properties/pg-03-main.webp', 'Modern bedroom with a wooden bed and string lights', '45% center'),
-        detail: portrait('/images/properties/pg-03-secondary.webp', 'Neatly made bed with soft pillows'),
+        main: photo('/images/rooms/room-study-desk.webp', 'Study corner with a desk, bookshelf and rug by the window'),
+        detail: photo('/images/facilities/mess-breakfast.webp', 'Breakfast plate of poha', 'center 55%', 1000, 1250),
       },
     },
     facts: [
-      { value: '3', label: 'Room types' },
-      { value: 'Fast', label: 'Wi-Fi' },
-      { value: '24×7', label: 'Power backup' },
+      { label: 'Food', value: 'Breakfast and dinner every day, and lunch on weekends.' },
+      { label: 'Wi-Fi and power', value: 'Wi-Fi in every room, with power backup.' },
+      { label: 'Visiting', value: 'Any day, between 10 AM and 7 PM.' },
     ],
     rooms: [
       {
@@ -298,9 +326,36 @@ export const pgs: readonly Pg[] = [
         name: 'Three Sharing',
         sharing: 3,
         price: 7500,
-        summary: 'A spacious shared room — the most affordable choice.',
+        summary: 'A bigger room shared by three, at the lowest rent.',
         includes: ['Separate bed for each', 'Personal storage rack', 'Breakfast and dinner', 'Wi-Fi'],
-        photo: photo('/hob-1.webp', 'Spacious shared room with desks'),
+        photo: photo('/hob-1.webp', 'Shared room with beds and desks', undefined, 1200, 900),
+      },
+      {
+        id: 'single-attached',
+        name: 'Single, Attached Bath',
+        sharing: 1,
+        price: 15000,
+        summary: 'A private room with its own washroom.',
+        includes: ['Private washroom', 'Work desk and chair', 'Cupboard', 'Breakfast and dinner'],
+        photo: photo('/images/rooms/room-bookshelf.webp', 'Private room with a bed and an open shelf'),
+      },
+      {
+        id: 'two-attached',
+        name: 'Two Sharing, Attached Bath',
+        sharing: 2,
+        price: 11000,
+        summary: 'A room for two with a washroom you share only with your roommate.',
+        includes: ['Private washroom', 'Separate bed for each', 'Personal cupboard', 'Breakfast and dinner'],
+        photo: photo('/images/facilities/rooms-twin.webp', 'Room with two single beds'),
+      },
+      {
+        id: 'large-single',
+        name: 'Large Single Room',
+        sharing: 1,
+        price: 14500,
+        summary: 'A private room with extra floor space and big windows.',
+        includes: ['Bed with mattress', 'Work desk and chair', 'Cupboard', 'Breakfast and dinner'],
+        photo: photo('/images/rooms/room-large-bright.webp', 'Large bright room with a bed and balcony door'),
       },
     ],
     facilities: ['meals', 'wifi', 'laundry', 'cleaning', 'cctv', 'water', 'fridge', 'hotWater', 'powerBackup', 'parking'],

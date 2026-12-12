@@ -496,8 +496,10 @@ ul {
   min-height: var(--cs-header-height);
   padding: 0.85rem var(--cs-page-gutter);
   padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
-  padding-left: calc(var(--cs-page-gutter) + env(safe-area-inset-left, 0px));
-  padding-right: calc(var(--cs-page-gutter) + env(safe-area-inset-right, 0px));
+  /* Lines up with the 1240px page content below. */
+  --cs-header-edge: max(var(--cs-section-gutter), calc((100% - var(--cs-container)) / 2));
+  padding-left: calc(var(--cs-header-edge) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--cs-header-edge) + env(safe-area-inset-right, 0px));
 }
 
 .cs-header__nav {
@@ -1013,25 +1015,6 @@ html.js .cs-hero.is-ready .cs-hero-media__frame {
   letter-spacing: 0.02em;
 }
 
-.cs-brand-statement {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.cs-brand-statement__text {
-  margin: 0;
-  max-width: 22ch;
-  font-family: var(--cs-font-display);
-  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--cs-accent);
-  text-wrap: balance;
-}
-
 .cs-text-link {
   gap: 0.4rem;
 }
@@ -1051,195 +1034,60 @@ html.js .cs-hero.is-ready .cs-hero-media__frame {
   width: 100%;
   max-width: var(--cs-container);
   margin: 0 auto;
-  padding-block: clamp(5rem, 9vw, 8rem) clamp(4.5rem, 8vw, 7rem);
+  padding-block: clamp(4rem, 7vw, 6.5rem);
 }
 
 .cs-about__intro {
-  margin-bottom: clamp(3rem, 5.5vw, 5rem);
-}
-
-.cs-about__story {
   display: grid;
-  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas:
-    'main copy'
-    'main cta'
-    'main detail';
-  column-gap: clamp(3rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
   align-items: start;
 }
 
-.cs-about-media--main {
-  grid-area: main;
+.cs-about__copy p {
+  max-width: 54ch;
+  margin: 0 0 1rem;
+  font-size: var(--cs-text-md);
+  line-height: 1.6;
 }
 
-.cs-about-copy {
-  grid-area: copy;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 30rem;
-  padding-top: clamp(0.5rem, 2.5vw, 2.25rem);
+.cs-about__copy .cs-btn {
+  margin-top: 0.75rem;
 }
 
-.cs-about-copy .cs-section-label {
-  margin-bottom: 1.35rem;
+.cs-about__photos {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.cs-about-copy__subhead {
-  margin: 0 0 1.5rem;
-  font-family: var(--cs-font-display);
-  font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--cs-text-primary);
+.cs-about__photos .cs-image-reveal__frame {
+  height: clamp(15rem, 38vw, 32rem);
+  aspect-ratio: auto;
+  border-radius: var(--cs-radius);
 }
 
-.cs-about-copy__text {
-  margin: 0 0 1.1rem;
-  max-width: 38ch;
-}
-
-.cs-about-copy__text--lead {
-  color: var(--cs-text-primary);
-}
-
-.cs-about-copy__text:last-child {
-  margin-bottom: 0;
-}
-
-.cs-about__cta {
-  grid-area: cta;
-  justify-self: start;
-  margin-top: 2rem;
-}
-
-.cs-about-media--detail {
-  grid-area: detail;
-  align-self: end;
-  justify-self: end;
-  width: 54%;
-  margin-top: 2.5rem;
-}
-
-.cs-about-copy__location {
-  display: flex;
-  gap: 0.85rem;
-  margin: 1.5rem 0 0;
-  max-width: 36ch;
-  font-size: var(--cs-text-sm);
-  line-height: 1.55;
+.cs-about__photo-note {
+  margin: 0.75rem 0 0;
+  font-size: var(--cs-text-xs);
   color: var(--cs-text-secondary);
 }
 
-.cs-about-copy__location::before {
-  content: '';
-  flex: none;
-  width: 1.5rem;
-  height: 1px;
-  margin-top: 0.75em;
-  background: var(--cs-accent);
-}
-
-.cs-about-facts {
+.cs-about__facts {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
-  margin: clamp(4rem, 8vw, 6.5rem) 0 0;
-  border-top: 1px solid var(--cs-border-subtle);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
 }
 
-.cs-about-facts__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 2.5rem) 0;
-  border-left: 1px solid var(--cs-border-subtle);
+.cs-about__facts dt {
+  font-weight: 600;
 }
 
-.cs-about-facts__item:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.cs-about-facts__value {
-  margin: 0;
-  font-family: var(--cs-font-display);
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
-  line-height: 1.05;
-  color: var(--cs-text-primary);
-}
-
-.cs-about-facts__value--text {
-  max-width: 26ch;
-  font-family: var(--cs-font-body);
-  font-size: var(--cs-text-md);
-  line-height: 1.45;
-}
-
-.cs-about__statement {
-  margin-top: clamp(4rem, 8vw, 7rem);
-}
-
-.cs-about__divider {
-  width: 100%;
-  height: 1px;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
-  background: var(--cs-border-subtle);
-  transform-origin: left center;
-}
-
-.cs-about__next {
-  margin-top: clamp(4rem, 8vw, 6.5rem);
-  padding-top: clamp(2.5rem, 4vw, 3.25rem);
-  border-top: 1px solid var(--cs-border-subtle);
-  display: grid;
-  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
-  column-gap: clamp(3rem, 6vw, 5rem);
-  align-items: end;
-}
-
-.cs-about__next > :first-child,
-.cs-about__next-heading {
-  grid-column: 1;
-}
-
-.cs-about__next-text,
-.cs-about__next > .cs-text-link {
-  grid-column: 2;
-}
-
-.cs-about__next-heading {
-  margin: 0;
-  font-family: var(--cs-font-display);
-  font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.85rem);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--cs-text-primary);
-  text-wrap: balance;
-  max-width: 18ch;
-}
-
-.cs-about__next-text {
-  grid-row: 2;
-  margin: 0 0 1.25rem;
-  max-width: 38ch;
-}
-
-.cs-about__next > .cs-text-link {
-  grid-row: 3;
-  justify-self: start;
-}
-
-@media (max-width: 1024px) {
-  .cs-about__story,
-  .cs-about__next {
-    column-gap: clamp(2rem, 4vw, 3rem);
-  }
-
-  .cs-about-media--detail {
-    width: 62%;
-  }
+.cs-about__facts dd {
+  max-width: 32ch;
+  margin: 0.25rem 0 0;
 }
 
 @media (max-width: 900px) {
@@ -1247,109 +1095,26 @@ html.js .cs-hero.is-ready .cs-hero-media__frame {
     padding-inline: var(--cs-page-gutter-mobile);
   }
 
-  .cs-about__inner {
-    padding-block: 3.75rem 4rem;
-  }
-
-  .cs-about__intro {
-    margin-bottom: 2.25rem;
-  }
-
   .cs-section-heading {
     max-width: none;
     font-size: clamp(2.15rem, 8.5vw, 2.75rem);
   }
 
-  .cs-about__story {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .cs-about-copy {
-    order: 1;
-    max-width: none;
-    padding-top: 0;
-  }
-
-  .cs-about-copy__subhead {
-    margin-bottom: 1.15rem;
-  }
-
-  .cs-about-copy__text {
-    max-width: none;
-    font-size: 0.9375rem;
-  }
-
-  .cs-about-media--main {
-    order: 2;
-    margin-top: 2rem;
-  }
-
-  .cs-about-media--main .cs-image-reveal__frame {
-    aspect-ratio: 5 / 4;
-  }
-
-  .cs-about__cta {
-    order: 3;
-    margin-top: 1.5rem;
-  }
-
-  .cs-about-media--detail {
-    display: none;
-  }
-
-  .cs-about-facts {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    margin-top: 3rem;
-  }
-
-  .cs-about-facts__item {
-    padding: 1.35rem 0 1.35rem 1.25rem;
-  }
-
-  .cs-about-facts__item:last-child {
-    grid-column: 1 / -1;
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--cs-border-subtle);
-  }
-
-  .cs-about-facts__value {
-    font-size: 2rem;
-  }
-
-  .cs-about__statement {
-    margin-top: 3.25rem;
-  }
-
-  .cs-about__divider {
-    margin-bottom: 2rem;
-  }
-
-  .cs-brand-statement__text {
-    max-width: none;
-  }
-
-  .cs-about__next {
-    display: block;
-    margin-top: 3.25rem;
-    padding-top: 2.25rem;
-  }
-
-  .cs-about__next-heading {
-    margin-bottom: 1rem;
-    max-width: none;
-  }
-
-  .cs-about__next-text {
-    max-width: none;
+  .cs-about__intro {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Residences — desktop pinned gallery · mobile native swipe                  */
-/* -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .cs-about__photos {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .cs-about__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}
 
 .cs-visually-hidden {
   position: absolute;
@@ -1361,534 +1126,5 @@ html.js .cs-hero.is-ready .cs-hero-media__frame {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-.cs-residences {
-  position: relative;
-  width: 100%;
-  background: var(--cs-bg-primary);
-  border-top: 1px solid var(--cs-border-subtle);
-}
-
-.cs-residences__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'intro gallery'
-    'meta gallery';
-  height: 100vh;
-  height: 100svh;
-  padding-top: var(--cs-header-height);
-}
-
-.cs-residences__intro {
-  grid-area: intro;
-  align-self: center;
-  padding: clamp(1.5rem, 4vh, 3rem) clamp(2rem, 4vw, 4rem) 0 var(--cs-section-gutter);
-}
-
-.cs-residences__intro .cs-section-heading {
-  font-size: clamp(2.25rem, 1rem + 2.6vw, 3.5rem);
-}
-
-.cs-residences__text {
-  margin: 1.5rem 0 0;
-  max-width: 34ch;
-}
-
-.cs-residences__meta {
-  grid-area: meta;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  padding: 0 clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vh, 3rem) var(--cs-section-gutter);
-}
-
-.cs-residences__hint {
-  display: inline-flex;
-}
-
-.cs-residences__hint > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.cs-residences__hint--swipe {
-  display: none !important;
-}
-
-.cs-residences__hint-arrow {
-  color: var(--cs-accent);
-  font-size: 0.95rem;
-  letter-spacing: 0;
-}
-
-.cs-residences__note {
-  margin: 0;
-  font-size: var(--cs-text-xs);
-  color: var(--cs-text-secondary);
-  letter-spacing: 0.02em;
-}
-
-.cs-res-progress {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  max-width: 19rem;
-}
-
-.cs-res-progress__count {
-  margin: 0;
-  flex: none;
-  font-family: var(--cs-font-display);
-  font-size: 1.75rem;
-  line-height: 1;
-  color: var(--cs-text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.cs-res-progress__total {
-  font-family: var(--cs-font-body);
-  font-size: var(--cs-text-xs);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--cs-text-secondary);
-}
-
-.cs-res-progress__track {
-  position: relative;
-  flex: 1 1 auto;
-  height: 1px;
-  background: var(--cs-border-strong);
-  overflow: hidden;
-}
-
-.cs-res-progress__fill {
-  position: absolute;
-  inset: 0;
-  background: var(--cs-text-primary);
-  transform: scaleX(0.25);
-  transform-origin: left center;
-}
-
-.cs-residences__gallery {
-  grid-area: gallery;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding-block: clamp(1.5rem, 5vh, 3.25rem);
-}
-
-.cs-residences.is-pinned .cs-residences__gallery {
-  overflow: hidden;
-}
-
-.cs-residences__track {
-  display: flex;
-  gap: clamp(1.5rem, 2.6vw, 2.75rem);
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-}
-
-.cs-res-card {
-  flex: 0 0 80%;
-  height: 100%;
-  min-width: 0;
-}
-
-/* Each residence is one framed object: photographs and details share a panel. */
-.cs-res-card__link {
-  --cs-card-pad: clamp(0.9rem, 1.3vw, 1.35rem);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: var(--cs-card-pad);
-  background: var(--cs-white);
-  border: 1px solid var(--cs-border-subtle);
-  border-radius: var(--cs-radius-media);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.45s var(--cs-ease);
-}
-
-.cs-res-card__link:hover {
-  border-color: var(--cs-border-strong);
-}
-
-.cs-res-card__link:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--cs-accent);
-}
-
-.cs-collage {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.cs-collage__frame {
-  overflow: hidden;
-  border-radius: var(--cs-radius);
-  background: var(--cs-bg-secondary);
-}
-
-/* Main room on the left; its detail view overlaps the lower-right corner and hangs below it. */
-.cs-collage__main {
-  position: absolute;
-  inset: 0 auto 8% 0;
-  width: 74%;
-}
-
-.cs-collage__secondary {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 34%;
-  max-height: 64%;
-  aspect-ratio: 4 / 5;
-  border: 6px solid var(--cs-white);
-  border-radius: calc(var(--cs-radius) + 6px);
-  transition: translate 0.9s var(--cs-ease);
-}
-
-.cs-collage__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.9s var(--cs-ease);
-}
-
-.cs-res-card__link:hover .cs-collage__main .cs-collage__image {
-  transform: scale(1.03);
-}
-
-.cs-res-card__link:hover .cs-collage__secondary {
-  translate: 0 -6px;
-}
-
-.cs-res-card__index {
-  position: absolute;
-  top: var(--cs-card-pad);
-  right: var(--cs-card-pad);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.35rem;
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.cs-res-card__num {
-  font-family: var(--cs-font-display);
-  font-size: clamp(2.75rem, 1.6rem + 2.4vw, 4.25rem);
-  line-height: 0.85;
-  color: var(--cs-text-primary);
-}
-
-.cs-res-card__of {
-  font-size: var(--cs-text-xs);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--cs-text-secondary);
-}
-
-.cs-res-card__info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
-  align-items: end;
-  margin-top: clamp(1rem, 2vh, 1.4rem);
-  padding-top: clamp(0.85rem, 1.8vh, 1.15rem);
-  border-top: 1px solid var(--cs-border-subtle);
-}
-
-.cs-res-card__body {
-  min-width: 0;
-}
-
-.cs-res-card__name {
-  margin: 0;
-  font-family: var(--cs-font-body);
-  font-size: clamp(1.15rem, 0.95rem + 0.55vw, 1.45rem);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.2;
-  color: var(--cs-text-primary);
-}
-
-.cs-res-card__location {
-  margin: 0.4rem 0 0;
-  font-size: var(--cs-text-xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cs-text-secondary);
-}
-
-.cs-res-card__description {
-  margin: 0.55rem 0 0;
-  font-size: var(--cs-text-sm);
-  line-height: 1.55;
-  color: var(--cs-text-secondary);
-}
-
-.cs-res-card__action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid var(--cs-border-strong);
-  font-size: var(--cs-text-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--cs-text-primary);
-  transition:
-    color 0.35s var(--cs-ease),
-    border-color 0.35s var(--cs-ease);
-}
-
-.cs-res-card__arrow {
-  font-size: 0.95rem;
-  letter-spacing: 0;
-  transition: transform 0.35s var(--cs-ease);
-}
-
-.cs-res-card__link:hover .cs-res-card__action {
-  color: var(--cs-accent);
-  border-bottom-color: var(--cs-accent);
-}
-
-.cs-res-card__link:hover .cs-res-card__arrow,
-.cs-res-card__link:focus-visible .cs-res-card__arrow {
-  transform: translate(2px, -2px);
-}
-
-.cs-res-card.is-draft .cs-res-card__action {
-  color: var(--cs-text-secondary);
-}
-
-@media (max-width: 1180px) {
-  .cs-residences__layout {
-    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
-  }
-
-  .cs-res-card {
-    flex-basis: 84%;
-  }
-
-  .cs-res-card__info {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.9rem;
-  }
-
-  .cs-res-card__action {
-    justify-self: start;
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/* Property detail page                                                       */
-/* -------------------------------------------------------------------------- */
-
-html.cs-scroll-locked {
-  overflow: hidden;
-  padding-right: var(--cs-scrollbar-gap, 0);
-}
-
-.cs-property {
-  background: var(--cs-bg-primary);
-}
-
-.cs-property__main {
-  width: 100%;
-  max-width: var(--cs-container);
-  margin: 0 auto;
-  padding: calc(var(--cs-header-height) + clamp(3rem, 7vw, 6rem)) var(--cs-section-gutter)
-    clamp(3.5rem, 7vw, 6rem);
-  box-sizing: content-box;
-}
-
-.cs-property__title {
-  margin: 0;
-  font-family: var(--cs-font-display);
-  font-size: var(--cs-text-section);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--cs-text-primary);
-  text-wrap: balance;
-}
-
-.cs-property__description {
-  margin: 1.5rem 0 0;
-  max-width: 38ch;
-}
-
-.cs-property__status {
-  max-width: 36rem;
-  padding-block: clamp(2rem, 8vh, 5rem);
-}
-
-.cs-property__status-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-@media (max-width: 900px) {
-  .cs-property__main {
-    padding: calc(var(--cs-header-height-mobile) + 2.5rem) var(--cs-page-gutter-mobile) 3.5rem;
-  }
-
-  .cs-property__title {
-    font-size: clamp(2.15rem, 8.5vw, 2.75rem);
-  }
-}
-
-/* Keep in sync with MOBILE in src/animations/useResidencesAnimation.ts */
-@media (max-width: 900px), (max-height: 599px) {
-  .cs-residences__layout {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    padding: 3.75rem 0 3.5rem;
-  }
-
-  .cs-residences__intro {
-    padding: 0 var(--cs-page-gutter-mobile);
-  }
-
-  .cs-residences__intro .cs-section-heading {
-    font-size: clamp(2.15rem, 8.5vw, 2.75rem);
-  }
-
-  .cs-residences__text {
-    margin-top: 1.15rem;
-    max-width: 40ch;
-    font-size: 0.9375rem;
-  }
-
-  .cs-residences__gallery {
-    margin-top: 2rem;
-    padding: 0;
-    overflow: visible;
-  }
-
-  .cs-residences__track {
-    gap: 1rem;
-    height: auto;
-    padding-inline: var(--cs-page-gutter-mobile);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--cs-page-gutter-mobile);
-    scrollbar-width: none;
-    will-change: auto;
-  }
-
-  .cs-residences__track::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Scroll-driven gallery (portrait): GSAP moves the track, so native swipe is off. */
-  .cs-residences.is-pinned .cs-residences__track {
-    overflow: visible;
-    scroll-snap-type: none;
-    will-change: transform;
-  }
-
-  .cs-residences.is-pinned .cs-residences__hint--scroll {
-    display: inline-flex !important;
-  }
-
-  .cs-residences.is-pinned .cs-residences__hint--swipe {
-    display: none !important;
-  }
-
-  .cs-res-card {
-    flex: 0 0 min(86vw, 28rem);
-    height: auto;
-    scroll-snap-align: start;
-  }
-
-  .cs-res-card__link {
-    --cs-card-pad: 0.85rem;
-  }
-
-  .cs-collage {
-    flex: none;
-    padding-bottom: 12%;
-  }
-
-  .cs-collage__main {
-    position: relative;
-    inset: auto;
-    width: 78%;
-    aspect-ratio: 4 / 5;
-  }
-
-  .cs-collage__secondary {
-    width: 40%;
-    max-height: none;
-    border-width: 4px;
-    border-radius: calc(var(--cs-radius) + 4px);
-  }
-
-  .cs-res-card__num {
-    font-size: 2.25rem;
-  }
-
-  .cs-res-card__link:hover .cs-collage__main .cs-collage__image {
-    transform: none;
-  }
-
-  .cs-res-card__link:hover .cs-collage__secondary {
-    translate: none;
-  }
-
-  .cs-res-card__info {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.9rem;
-    margin-top: 0.9rem;
-    padding-top: 0.85rem;
-  }
-
-  .cs-res-card__action {
-    justify-self: start;
-  }
-
-  .cs-residences__meta {
-    margin-top: 1.75rem;
-    padding: 0 var(--cs-page-gutter-mobile);
-    gap: 0.85rem;
-  }
-
-  .cs-residences__hint--scroll {
-    display: none !important;
-  }
-
-  .cs-residences__hint--swipe {
-    display: inline-flex !important;
-  }
-
-  .cs-res-progress {
-    max-width: none;
-  }
-
-  .cs-res-progress__count {
-    font-size: 1.5rem;
-  }
-
-  .cs-res-progress__fill {
-    transition: transform 0.3s var(--cs-ease);
-  }
 }
 

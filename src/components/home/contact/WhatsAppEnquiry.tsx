@@ -19,11 +19,8 @@ export function WhatsAppEnquiry({ getDetails, disabled = false }: WhatsAppEnquir
   }
 
   return (
-    <button type="button" className="cs-btn cs-contact-form__whatsapp" onClick={handleClick} disabled={disabled}>
+    <button type="button" className="cs-btn cs-btn--secondary" onClick={handleClick} disabled={disabled}>
       {contactContent.whatsappLabel}
-      <span className="cs-btn__arrow" aria-hidden="true">
-        ↗
-      </span>
       <span className="cs-visually-hidden"> (opens WhatsApp in a new tab)</span>
     </button>
   )

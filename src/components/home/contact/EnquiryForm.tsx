@@ -172,7 +172,7 @@ export function EnquiryForm({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequ
         <label htmlFor={id('website')}>Website</label>
         <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className={fieldClass('name')} data-contact="field">
+      <div className={fieldClass('name')}>
         <label className="cs-contact-form__label" htmlFor={id('name')}>
           Full name
         </label>
@@ -195,7 +195,7 @@ export function EnquiryForm({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequ
       </div>
 
       <div className="cs-contact-form__pair">
-        <div className={fieldClass('phone')} data-contact="field">
+        <div className={fieldClass('phone')}>
           <label className="cs-contact-form__label" htmlFor={id('phone')}>
             Phone number
           </label>
@@ -218,7 +218,7 @@ export function EnquiryForm({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequ
           {errorText('phone')}
         </div>
 
-        <div className={fieldClass('email')} data-contact="field">
+        <div className={fieldClass('email')}>
           <label className="cs-contact-form__label" htmlFor={id('email')}>
             Email address <span className="cs-contact-form__optional">(optional)</span>
           </label>
@@ -241,7 +241,7 @@ export function EnquiryForm({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequ
         </div>
       </div>
 
-      <div className={fieldClass('propertySlug')} data-contact="field">
+      <div className={fieldClass('propertySlug')}>
         <label className="cs-contact-form__label" htmlFor={id('propertySlug')}>
           Room
         </label>
@@ -266,7 +266,7 @@ export function EnquiryForm({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequ
         </div>
       </div>
 
-      <div className={fieldClass('message')} data-contact="field">
+      <div className={fieldClass('message')}>
         <div className="cs-contact-form__label-row">
           <label className="cs-contact-form__label" htmlFor={id('message')}>
             Your message
@@ -292,20 +292,15 @@ export function EnquiryForm({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequ
         {errorText('message')}
       </div>
 
-      <div className="cs-contact-form__actions" data-contact="field">
-        <button type="submit" className="cs-btn cs-contact-form__submit" disabled={submitting}>
+      <div className="cs-contact-form__actions">
+        <button type="submit" className="cs-btn cs-btn--primary" disabled={submitting}>
           {submitting ? (
             <>
               <span className="cs-contact-form__spinner" aria-hidden="true" />
               {contactContent.submittingLabel}
             </>
           ) : (
-            <>
-              {contactContent.submitLabel}
-              <span className="cs-btn__arrow" aria-hidden="true">
-                ↗
-              </span>
-            </>
+            contactContent.submitLabel
           )}
         </button>
         <WhatsAppEnquiry getDetails={getWhatsAppDetails} disabled={submitting} />

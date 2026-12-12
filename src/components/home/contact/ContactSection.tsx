@@ -1,46 +1,36 @@
 import { useRef } from 'react'
-import { useContactAnimation } from '../../../animations/useContactAnimation'
+import { useRiseIn } from '../../../animations/useRiseIn'
 import { contactContent } from '../../../content/site'
+import { mapsEmbedUrl } from '../../../data/contact'
 import type { Pg } from '../../../data/pgs'
-import { SectionHeading } from '../../common/SectionHeading'
-import { SectionLabel } from '../../common/SectionLabel'
 import { ContactDetails } from './ContactDetails'
 import { EnquiryForm, type RoomRequest } from './EnquiryForm'
 import './ContactSection.css'
 
+/** Last section of a PG page: the map and address on one side, the enquiry form on the other. */
 export function ContactSection({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequest | null }) {
   const sectionRef = useRef<HTMLElement>(null)
-  useContactAnimation(sectionRef)
+  useRiseIn(sectionRef)
 
   return (
     <section id="contact" ref={sectionRef} className="cs-contact" aria-labelledby="contact-heading">
-      <div className="cs-contact__welcome">
-        <header className="cs-contact__intro" data-contact="intro">
-          <div data-contact="eyebrow">
-            <SectionLabel>{contactContent.eyebrow}</SectionLabel>
-          </div>
-          <SectionHeading id="contact-heading" className="cs-contact__heading" lines={contactContent.headingLines} />
-          <p className="cs-body cs-contact__description" data-contact="description">
-            {contactContent.description(pg)}
-          </p>
-        </header>
-        <ContactDetails pg={pg} />
-        <p className="cs-contact__closing" data-contact="closing">
-          {contactContent.closing}
-        </p>
-      </div>
+      <div className="cs-contact__inner">
+        <h2 id="contact-heading" className="cs-section-heading">
+          {contactContent.heading}
+        </h2>
+        <p className="cs-contact__intro">{contactContent.description(pg)}</p>
 
-      <div className="cs-contact__panel" data-contact="panel">
-        <div className="cs-contact__panel-inner">
-          <header className="cs-contact__panel-head" data-contact="panel-head">
-            <SectionLabel className="cs-contact__panel-label">{contactContent.formEyebrow}</SectionLabel>
-            <SectionHeading
-              as="h3"
-              id="enquiry-heading"
-              className="cs-contact__panel-heading"
-              lines={contactContent.formHeadingLines}
+        <div className="cs-contact__split" data-rise>
+          <div className="cs-contact__place">
+            <iframe
+              className="cs-contact__map"
+              src={mapsEmbedUrl(pg.mapsQuery)}
+              title={`Map of ${pg.name}, ${pg.location}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
             />
-          </header>
+            <ContactDetails pg={pg} />
+          </div>
           <EnquiryForm pg={pg} roomRequest={roomRequest} />
         </div>
       </div>
