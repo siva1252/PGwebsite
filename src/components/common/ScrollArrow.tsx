@@ -2,12 +2,19 @@ import { useEffect, useState } from 'react'
 import { contact } from '../../data/contact'
 import './ScrollArrow.css'
 
-/** One floating arrow on the right edge: appears after scrolling and returns to the top. */
+/**
+ * One floating arrow on the right edge: appears after scrolling and returns to the top.
+ * It steps aside at the end of the footer, which has its own "Back to top" link.
+ */
 export function ScrollArrow() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.4)
+    const footerEnd = document.querySelector('.cs-footer__bottom')
+    const onScroll = () => {
+      const atFooterEnd = footerEnd !== null && footerEnd.getBoundingClientRect().top < window.innerHeight
+      setVisible(window.scrollY > Math.min(200, window.innerHeight * 0.4) && !atFooterEnd)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)

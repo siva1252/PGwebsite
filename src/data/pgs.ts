@@ -6,9 +6,11 @@
  * PLACEHOLDERS TO CONFIRM WITH THE CLIENT BEFORE GOING LIVE:
  *  - Every `price` (monthly rent) is a sample figure.
  *  - The `single-attached`, `two-attached` and `large-single` rooms are samples that
- *    show how "Show more rooms" works. Replace or delete them.
+ *    show how "Show more" works. Replace or delete them.
+ *  - Shree Lakshmi PG: only Two Sharing and Three Sharing are confirmed room types.
+ *    Its `single`, `large-single`, `large-two` and `single-balcony` rooms are samples.
  *  - Ramanareddy PG and Sai Residency PG addresses, facts and facility lists
- *    are samples. Shree Lakshmi PG's address, rooms, meals and facilities are
+ *    are samples. Shree Lakshmi PG's address, meals and facilities are
  *    the client-confirmed details from the earlier site.
  *  - All photographs are temporary Pexels stock, not the real buildings.
  */
@@ -244,6 +246,16 @@ export const pgs: readonly Pg[] = [
       { label: 'Washrooms', value: 'Two washrooms and two toilets in each flat.' },
     ],
     rooms: [
+      // Sample room: confirm with the client.
+      {
+        id: 'single',
+        name: 'Single Room',
+        sharing: 1,
+        price: 12500,
+        summary: 'A private room for one, with your own bed and storage rack.',
+        includes: ['Individual bed', 'Personal storage rack', 'Breakfast and dinner', 'Daily cleaning'],
+        photo: photo('/images/rooms/room-bookshelf.webp', 'Private room with a bed and an open shelf'),
+      },
       {
         id: 'two-sharing',
         name: 'Two Sharing',
@@ -261,6 +273,34 @@ export const pgs: readonly Pg[] = [
         summary: 'A larger shared room for three, at a lower monthly rent.',
         includes: ['Individual bed', 'Personal storage rack', 'Breakfast and dinner', 'Daily cleaning'],
         photo: photo('/hob-1.webp', 'Shared room with beds and desks', undefined, 1200, 900),
+      },
+      // Sample rooms: confirm with the client.
+      {
+        id: 'large-single',
+        name: 'Large Single Room',
+        sharing: 1,
+        price: 14000,
+        summary: 'A private room with extra floor space and a window.',
+        includes: ['Individual bed', 'Cupboard', 'Breakfast and dinner', 'Daily cleaning'],
+        photo: photo('/images/rooms/room-window-fan.webp', 'Bedroom with a window, wooden bed and ceiling fan', undefined, 1400, 1050),
+      },
+      {
+        id: 'large-two',
+        name: 'Large Two Sharing',
+        sharing: 2,
+        price: 10000,
+        summary: 'A bigger room for two, with more space between the beds.',
+        includes: ['Individual bed', 'Personal storage rack', 'Breakfast and dinner', 'Daily cleaning'],
+        photo: photo('/images/facilities/rooms-twin-2.webp', 'Room with two beds and warm lighting'),
+      },
+      {
+        id: 'single-balcony',
+        name: 'Single Room with Balcony',
+        sharing: 1,
+        price: 14500,
+        summary: 'A bright private room with a balcony door.',
+        includes: ['Individual bed', 'Personal storage rack', 'Breakfast and dinner', 'Daily cleaning'],
+        photo: photo('/images/rooms/room-large-bright.webp', 'Large bright room with a bed and balcony door'),
       },
     ],
     facilities: ['meals', 'laundry', 'cleaning', 'cctv', 'water', 'fridge', 'hotWater', 'kitchen', 'storage'],

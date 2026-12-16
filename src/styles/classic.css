@@ -20,7 +20,8 @@
   --cs-text-lg: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
   --cs-text-section: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
   --cs-text-display: clamp(2.875rem, 2rem + 4vw, 5.25rem);
-  --cs-gutter: clamp(1.25rem, 4vw, 3rem);
+  /* Same page edges as the header and the sections below. */
+  --cs-gutter: var(--cs-section-gutter);
   --cs-container: 1240px;
   --cs-section-space: clamp(4rem, 3rem + 4vw, 7rem);
   /* Same square corners as the rest of the site. */
@@ -36,6 +37,7 @@
 @media (max-width: 900px) {
   .cs-classic {
     --cs-header-height: var(--cs-header-height-mobile);
+    --cs-gutter: var(--cs-page-gutter-mobile);
   }
 }
 
@@ -143,11 +145,7 @@
   transition:
     background-color var(--cs-duration) var(--cs-ease),
     border-color var(--cs-duration) var(--cs-ease),
-    transform var(--cs-duration) var(--cs-ease);
-}
-
-.cs-classic .cs-btn:active {
-  transform: translateY(1px);
+    transform 0.12s var(--cs-ease);
 }
 
 .cs-classic .cs-btn--primary {
@@ -295,8 +293,61 @@
   border: 1.5px solid var(--cs-border-strong);
   border-radius: var(--cs-radius);
   background: var(--cs-white);
+  color: inherit;
+  font-family: inherit;
   font-size: var(--cs-text-base);
+  line-height: 1.5;
   transition: border-color var(--cs-duration) var(--cs-ease);
+}
+
+/* Safari draws its own select and date boxes; these make every browser match. */
+.cs-classic .cs-quickbar :is(select, input) {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  height: var(--cs-tap);
+  margin: 0;
+}
+
+.cs-classic .cs-quickbar input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.cs-classic .cs-quickbar__date,
+.cs-classic .cs-quickbar__select {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.cs-classic .cs-quickbar__select select {
+  padding-right: 2.5rem;
+  text-overflow: ellipsis;
+}
+
+.cs-classic .cs-quickbar__select .cs-icon {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* iPhone and iPad leave an empty date box blank. */
+@supports (-webkit-touch-callout: none) {
+  .cs-classic .cs-quickbar__date[data-empty='true'] input {
+    color: transparent;
+  }
+
+  .cs-classic .cs-quickbar__date[data-empty='true']::after {
+    content: 'Select date';
+    position: absolute;
+    top: 50%;
+    left: 0.9375rem;
+    transform: translateY(-50%);
+    color: var(--cs-text-secondary);
+    pointer-events: none;
+  }
 }
 
 .cs-classic .cs-quickbar select:hover,
@@ -460,22 +511,46 @@
 .cs-classic .cs-rooms {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.25rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   scroll-margin-top: 6rem;
 }
 
-.cs-classic .cs-rooms--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* The visit card beside two rooms: same size as a room, dark so it reads as an invitation. */
+.cs-classic .cs-room-visit {
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-text-primary);
+  color: var(--cs-bg-primary);
 }
 
-/* Positions the details button, whose hit area covers the whole room. */
+.cs-classic .cs-room-visit__heading {
+  margin: 0;
+}
+
+.cs-classic .cs-room-visit p {
+  margin: 1rem 0 1.75rem;
+  color: color-mix(in srgb, var(--cs-bg-primary) 80%, var(--cs-text-primary));
+}
+
+/* Positions the details button, whose hit area covers the whole card. */
 .cs-classic .cs-room {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-white);
+  overflow: hidden;
+  transition:
+    translate 0.2s var(--cs-ease),
+    border-color 0.2s var(--cs-ease),
+    box-shadow 0.2s var(--cs-ease);
 }
 
 .cs-classic .cs-room__frame {
   overflow: hidden;
-  border-radius: var(--cs-radius);
   background: var(--cs-border-subtle);
 }
 
@@ -483,16 +558,17 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.cs-classic .cs-rooms--2 .cs-room__photo {
+  /* The photos' own proportions, so rooms are shown whole. */
   aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: scale 0.3s var(--cs-ease);
 }
 
 .cs-classic .cs-room__body {
-  padding-top: 1rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem clamp(1.1rem, 1.8vw, 1.5rem) 0;
 }
 
 .cs-classic .cs-room__name {
@@ -520,14 +596,47 @@
   line-height: 1.55;
 }
 
+/* Room for two lines of summary, so the lists start level across a row. */
+@media (min-width: 701px) {
+  .cs-classic .cs-room__summary {
+    min-height: 3.1em;
+  }
+}
+
+.cs-classic .cs-room__includes {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 1.25rem;
+  font-size: var(--cs-text-sm);
+  line-height: 1.45;
+}
+
+.cs-classic .cs-room__includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.cs-classic .cs-room__includes .cs-icon {
+  margin-top: 0.1em;
+  color: var(--cs-accent-strong);
+}
+
+/* Pinned to the bottom, so the row lines up across cards of any length. */
 .cs-classic .cs-room__more {
-  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  margin-top: auto;
+  border-top: 1px solid var(--cs-border-subtle);
   font-size: var(--cs-text-sm);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--cs-border-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+}
+
+.cs-classic .cs-room__more .cs-icon {
+  color: var(--cs-accent-strong);
+  transition: transform 0.2s var(--cs-ease);
 }
 
 .cs-classic .cs-room__more::after {
@@ -536,26 +645,57 @@
   inset: 0;
 }
 
-.cs-classic .cs-room:hover .cs-room__more {
-  text-decoration-color: currentColor;
-}
-
 .cs-classic .cs-room__more:focus-visible {
   outline: none;
 }
 
-.cs-classic .cs-room__more:focus-visible::after {
+.cs-classic .cs-room:has(.cs-room__more:focus-visible) {
   outline: 2px solid var(--cs-accent-strong);
-  outline-offset: 6px;
+  outline-offset: 3px;
+}
+
+.cs-classic .cs-room:hover {
+  border-color: var(--cs-accent);
+  box-shadow: var(--cs-shadow);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cs-classic .cs-room:hover {
+    translate: 0 -4px;
+  }
+
+  .cs-classic .cs-room:active {
+    translate: 0 -1px;
+    transition-duration: 0.1s;
+  }
+
+  .cs-classic .cs-room:hover .cs-room__photo {
+    scale: 1.04;
+  }
+
+  .cs-classic .cs-room:hover .cs-room__more .cs-icon {
+    transform: translateX(4px);
+  }
 }
 
 .cs-classic .cs-rooms-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
   margin-top: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.cs-classic .cs-rooms-foot__toggle {
+  min-width: 11rem;
+}
+
+.cs-classic .cs-rooms-foot__toggle .cs-icon {
+  transition: transform 0.2s var(--cs-ease);
+}
+
+.cs-classic .cs-rooms-foot__toggle[aria-expanded='true'] .cs-icon {
+  transform: rotate(180deg);
 }
 
 .cs-classic .cs-rooms-foot__note {
@@ -566,20 +706,19 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .cs-classic .cs-room--extra {
-    animation: cs-room-in 0.45s var(--cs-ease);
+    animation: cs-room-in 0.35s var(--cs-ease) calc(var(--cs-i) * 60ms) backwards;
   }
 }
 
 @keyframes cs-room-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
 }
 
 @media (max-width: 700px) {
-  .cs-classic .cs-rooms,
-  .cs-classic .cs-rooms--2 {
+  .cs-classic .cs-rooms {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -592,7 +731,9 @@
 
 .cs-classic .cs-dialog {
   width: min(100% - 2rem, 52rem);
+  max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
+  overscroll-behavior: contain;
   padding: 0;
   border: 0;
   border-radius: var(--cs-radius-lg);
@@ -623,6 +764,7 @@
 }
 
 .cs-classic .cs-dialog__photo {
+  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
   min-height: 18rem;
@@ -630,6 +772,7 @@
 }
 
 .cs-classic .cs-dialog__body {
+  grid-area: 1 / 2;
   padding: clamp(1.5rem, 4vw, 2.25rem);
 }
 
@@ -637,10 +780,14 @@
   margin: 0.5rem 0 1rem;
 }
 
+/* Stays in the corner while a long dialog scrolls. */
 .cs-classic .cs-dialog__close {
-  position: absolute;
+  position: sticky;
   top: 0.75rem;
-  right: 0.75rem;
+  grid-area: 1 / 1 / 2 / 3;
+  align-self: start;
+  justify-self: end;
+  margin: 0.75rem 0.75rem 0.75rem 0;
   z-index: 1;
   display: grid;
   place-items: center;
@@ -666,7 +813,15 @@
 
   .cs-classic .cs-dialog__photo {
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 3 / 2;
+  }
+
+  .cs-classic .cs-dialog__body {
+    grid-area: 2 / 1;
+  }
+
+  .cs-classic .cs-dialog__close {
+    grid-area: 1 / 1 / 3 / 2;
   }
 
   .cs-classic .cs-dialog__actions .cs-btn {

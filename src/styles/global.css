@@ -12,13 +12,18 @@
 }
 
 html {
+  /* iPhones otherwise enlarge text when the phone is turned sideways. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--cs-header-height) + 0.75rem);
+  /* Sections start exactly at the header, with no strip of the previous one showing. */
+  scroll-padding-top: var(--cs-header-height);
 }
 
 @media (max-width: 900px) {
   html {
-    scroll-padding-top: calc(var(--cs-header-height-mobile) + 0.75rem);
+    scroll-padding-top: var(--cs-header-height-mobile);
   }
 }
 
@@ -52,6 +57,13 @@ img.cs-media-cover {
 
 a {
   color: inherit;
+}
+
+a,
+button,
+select {
+  /* No double-tap zoom delay on controls. */
+  touch-action: manipulation;
 }
 
 button {
@@ -158,9 +170,9 @@ ul {
 
 .cs-brand-tag {
   font-family: var(--cs-font-body);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cs-text-primary);
   opacity: 0.72;
@@ -187,6 +199,20 @@ ul {
   outline: 1px solid var(--cs-accent);
   outline-offset: 0.6rem;
   border-radius: var(--cs-radius);
+}
+
+/* Finger-sized hit areas, without moving the text. */
+@media (pointer: coarse) {
+  .cs-nav-link::after {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.6rem;
+  }
+
+  .cs-header__inner > .cs-link-plain {
+    justify-content: center;
+    min-height: 2.75rem;
+  }
 }
 
 /* One shared underline for the whole nav; Header positions it with transforms. */
@@ -277,10 +303,16 @@ ul {
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 0.35s var(--cs-ease),
-    color 0.35s var(--cs-ease),
-    border-color 0.35s var(--cs-ease),
-    transform 0.35s var(--cs-ease);
+    background-color 0.2s var(--cs-ease),
+    color 0.2s var(--cs-ease),
+    border-color 0.2s var(--cs-ease),
+    transform 0.12s var(--cs-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-btn:active {
+    transform: scale(0.97);
+  }
 }
 
 .cs-btn:focus-visible {
@@ -353,6 +385,7 @@ ul {
 .cs-shell {
   width: 100%;
   min-height: 100vh;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -509,8 +542,15 @@ ul {
 .cs-header__cta {
   justify-self: end;
   transition:
-    background-color 0.22s ease-in-out,
-    border-color 0.22s ease-in-out;
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.2s var(--cs-ease),
+    transform 0.12s var(--cs-ease);
+}
+
+/* The button's version of the nav underline, while the contact form is on screen. */
+.cs-header__cta[aria-current]:not(:focus-visible) {
+  box-shadow: 0 3px 0 var(--cs-accent);
 }
 
 .cs-header__cta:hover {
@@ -610,6 +650,11 @@ ul {
 
   .cs-header__panel {
     display: block;
+    /* Scrolls by itself when the phone is held sideways. */
+    max-height: calc(100vh - var(--cs-header-height-mobile));
+    max-height: calc(100dvh - var(--cs-header-height-mobile));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.5rem var(--cs-page-gutter-mobile) 1.5rem;
     background: var(--cs-bg-primary);
     border-bottom: 1px solid var(--cs-border-subtle);
@@ -621,6 +666,61 @@ ul {
 
   .cs-header__panel-list {
     padding: 0.5rem 0 1.25rem;
+  }
+}
+
+/* Short screens: the links sit in two columns so the whole menu fits. */
+@media (max-width: 900px) and (max-height: 480px) {
+  .cs-header__panel-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .cs-menu-link {
+    padding-block: 0.6rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* The menu opens downwards, its links following one after another. */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .cs-header__panel {
+    animation: cs-menu-in 0.2s var(--cs-ease);
+  }
+
+  .cs-header__panel li,
+  .cs-header__panel > .cs-btn {
+    animation: cs-menu-item-in 0.3s var(--cs-ease) backwards;
+  }
+
+  .cs-header__panel li:nth-child(2) {
+    animation-delay: 40ms;
+  }
+
+  .cs-header__panel li:nth-child(3) {
+    animation-delay: 80ms;
+  }
+
+  .cs-header__panel li:nth-child(4) {
+    animation-delay: 120ms;
+  }
+
+  .cs-header__panel > .cs-btn {
+    animation-delay: 160ms;
+  }
+}
+
+@keyframes cs-menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cs-menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 
@@ -1037,48 +1137,83 @@ html.js .cs-hero.is-ready .cs-hero-media__frame {
   padding-block: clamp(4rem, 7vw, 6.5rem);
 }
 
-.cs-about__intro {
+.cs-about__main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.5rem clamp(2rem, 5vw, 4rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+}
+
+/* The story is one block, centred against the photos. */
+.cs-about__story {
+  align-self: center;
+}
+
+.cs-about__copy {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .cs-about__copy p {
-  max-width: 54ch;
+  max-width: 48ch;
   margin: 0 0 1rem;
   font-size: var(--cs-text-md);
   line-height: 1.6;
 }
 
-.cs-about__copy .cs-btn {
-  margin-top: 0.75rem;
+.cs-about__action {
+  padding-top: 1rem;
+}
+
+.cs-about__action .cs-btn {
+  min-height: 3rem;
+  padding-inline: 1.6rem;
 }
 
 .cs-about__photos {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: clamp(0.75rem, 1.6vw, 1.25rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .cs-about__photos .cs-image-reveal__frame {
   height: clamp(15rem, 38vw, 32rem);
+  min-height: 100%;
   aspect-ratio: auto;
   border-radius: var(--cs-radius);
 }
 
+.cs-about__photos .cs-image-reveal__image {
+  position: absolute;
+  inset: 0;
+  transition: scale 0.3s var(--cs-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cs-about__photos .cs-image-reveal:hover .cs-image-reveal__image {
+    scale: 1.04;
+  }
+}
+
+/* Out of the flow, so the story centres on the photos alone. */
 .cs-about__photo-note {
+  position: absolute;
+  top: 100%;
+  left: 0;
   margin: 0.75rem 0 0;
   font-size: var(--cs-text-xs);
-  color: var(--cs-text-secondary);
+  color: color-mix(in srgb, var(--cs-text-secondary) 60%, var(--cs-text-primary));
 }
 
 .cs-about__facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
-  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  margin: clamp(4rem, 6vw, 5rem) 0 0;
+}
+
+.cs-about__facts > div {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--cs-border-strong);
 }
 
 .cs-about__facts dt {
@@ -1100,14 +1235,39 @@ html.js .cs-hero.is-ready .cs-hero-media__frame {
     font-size: clamp(2.15rem, 8.5vw, 2.75rem);
   }
 
-  .cs-about__intro {
+  .cs-about__main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 600px) {
+  /* One under the other at their own proportions, so nothing is cut off. */
   .cs-about__photos {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+
+  .cs-about__photos .cs-image-reveal__frame {
+    height: auto;
+    min-height: 0;
+  }
+
+  .cs-about__photos .cs-image-reveal__image {
+    position: static;
+    height: auto;
+  }
+
+  .cs-about__photo-note {
+    position: static;
+    margin-top: 0;
+  }
+
+  .cs-about__facts {
+    margin-top: 2.5rem;
+  }
+
+  .cs-about__action .cs-btn {
+    width: 100%;
   }
 
   .cs-about__facts {

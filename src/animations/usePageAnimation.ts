@@ -92,11 +92,11 @@ export function usePageAnimation(scope: RefObject<HTMLElement | null>, key?: str
           gsap
             .timeline({ scrollTrigger: once(group) })
             .from(g('.cs-eyebrow'), { autoAlpha: 0, y: 12, duration: 0.6, ease: EASE })
-            .from(g('[data-anim-line]'), { yPercent: 105, duration: 0.85, ease: EASE, stagger: 0.12 }, '-=0.35')
+            .from(g('[data-anim-line]'), { yPercent: 105, duration: 0.6, ease: EASE, stagger: 0.06 }, '-=0.35')
             .from(
               g(':scope > :not(.cs-eyebrow):not(h1):not(h2)'),
-              { autoAlpha: 0, y: 16, duration: 0.7, ease: EASE, stagger: 0.1, clearProps: 'transform' },
-              '-=0.5',
+              { autoAlpha: 0, y: 16, duration: 0.5, ease: EASE, stagger: 0.06, clearProps: 'transform' },
+              '-=0.45',
             )
         })
 
@@ -113,18 +113,23 @@ export function usePageAnimation(scope: RefObject<HTMLElement | null>, key?: str
           const l = gsap.utils.selector(list) as Q
           gsap
             .timeline({ scrollTrigger: once(list, 'top 80%') })
-            .from(list.children, { autoAlpha: 0, duration: 0.5, ease: 'power2.out', stagger: 0.12 })
+            .from(list.children, { autoAlpha: 0, duration: 0.3, ease: 'power2.out', stagger: 0.06 })
             .fromTo(
               l('[data-anim-frame]'),
               { clipPath: SHUT.bottom },
-              { clipPath: OPEN, duration: 1.05, ease: WIPE, stagger: 0.12, clearProps: 'clipPath' },
+              { clipPath: OPEN, duration: 0.7, ease: WIPE, stagger: 0.06, clearProps: 'clipPath' },
               0,
             )
-            .from(l('[data-anim-frame] img'), { scale: 1.06, duration: 1.4, ease: EASE, stagger: 0.12 }, 0)
+            // Cleared at the end so the hover zoom can take over.
+            .from(
+              l('[data-anim-frame] img'),
+              { scale: 1.08, duration: 0.9, ease: EASE, stagger: 0.06, clearProps: 'transform' },
+              0,
+            )
             .from(
               l('[data-anim-info]'),
-              { autoAlpha: 0, y: 14, duration: 0.7, ease: EASE, stagger: 0.08, clearProps: 'transform' },
-              0.55,
+              { autoAlpha: 0, y: 14, duration: 0.5, ease: EASE, stagger: 0.06, clearProps: 'transform' },
+              0.25,
             )
         })
 

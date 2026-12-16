@@ -88,7 +88,7 @@ export function FacilitiesSection({ pg }: { pg: Pg }) {
 
       <div className="cs-facilities__more">
         <p className="cs-facilities__photo-note">{facilitiesContent.photoNote}</p>
-        <div className="cs-facilities__lists" data-rise>
+        <div className="cs-facilities__lists" data-rise="group">
           {others.length ? (
             <div>
               <h3>{facilitiesContent.othersHeading}</h3>

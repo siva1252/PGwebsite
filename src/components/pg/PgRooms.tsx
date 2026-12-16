@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ScrollTrigger } from '../../animations/gsap'
 import { roomsContent } from '../../content/site'
 import { formatRent, sharingLabel, type Pg, type Room } from '../../data/pgs'
@@ -49,11 +49,15 @@ export function PgRooms({ pg, onBook }: { pg: Pg; onBook: StartBooking }) {
         <ul
           ref={listRef}
           id="rooms-list"
-          className={`cs-rooms${pg.rooms.length === 2 ? ' cs-rooms--2' : ''}`}
+          className="cs-rooms"
           data-anim="cards"
         >
           {rooms.map((room, index) => (
-            <li key={room.id} className={`cs-room${index >= INITIAL_ROOMS ? ' cs-room--extra' : ''}`}>
+            <li
+              key={room.id}
+              className={`cs-room${index >= INITIAL_ROOMS ? ' cs-room--extra' : ''}`}
+              style={{ '--cs-i': Math.max(0, index - INITIAL_ROOMS) } as CSSProperties}
+            >
               <div className="cs-room__frame" data-anim-frame>
                 <img
                   className="cs-room__photo"
@@ -71,25 +75,51 @@ export function PgRooms({ pg, onBook }: { pg: Pg; onBook: StartBooking }) {
                   <strong>{formatRent(room.price)}</strong> a month
                 </p>
                 <p className="cs-room__summary">{room.summary}</p>
+                <ul className="cs-room__includes" aria-label="What’s included">
+                  {room.includes.map((item) => (
+                    <li key={item}>
+                      <Icon name="check" /> {item}
+                    </li>
+                  ))}
+                </ul>
                 <button type="button" className="cs-room__more" onClick={() => setSelected(room)}>
-                  {roomsContent.detailsLabel}
-                  <span className="cs-visually-hidden">: {room.name}</span>
+                  <span>
+                    {roomsContent.detailsLabel}
+                    <span className="cs-visually-hidden">: {room.name}</span>
+                  </span>
+                  <Icon name="arrow" />
                 </button>
               </div>
             </li>
           ))}
+          {pg.rooms.length === INITIAL_ROOMS - 1 ? (
+            <li className="cs-room-visit">
+              <div className="cs-room-visit__body" data-anim-info>
+                <h3 className="cs-heading cs-room-visit__heading">{roomsContent.visit.heading}</h3>
+                <p>{roomsContent.visit.text}</p>
+                <button type="button" className="cs-btn cs-btn--outline" onClick={() => onBook({ mode: 'visit' })}>
+                  <Icon name="calendar" />
+                  {roomsContent.visit.label}
+                </button>
+              </div>
+            </li>
+          ) : null}
         </ul>
 
         <div className="cs-rooms-foot">
           {hidden > 0 ? (
             <button
               type="button"
-              className="cs-btn cs-btn--outline"
+              className="cs-btn cs-btn--outline cs-rooms-foot__toggle"
               aria-expanded={expanded}
               aria-controls="rooms-list"
               onClick={toggle}
             >
-              {expanded ? roomsContent.fewerLabel : roomsContent.moreLabel(hidden)}
+              <span>
+                {expanded ? roomsContent.fewerLabel : roomsContent.moreLabel}
+                <span className="cs-visually-hidden"> rooms</span>
+              </span>
+              <Icon name="chevronDown" />
             </button>
           ) : null}
           <p className="cs-rooms-foot__note">{roomsContent.photoNote}</p>

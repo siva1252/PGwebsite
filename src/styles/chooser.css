@@ -204,6 +204,20 @@
   }
 }
 
+@media (max-width: 360px) {
+  .cs-chooser {
+    padding-inline: 0.875rem;
+  }
+
+  .cs-chooser__panel {
+    padding-inline: 1rem;
+  }
+
+  .cs-pg-option {
+    padding-right: 0.5rem;
+  }
+}
+
 .cs-chooser__panel > .cs-btn {
   margin-top: 0.5rem;
 }

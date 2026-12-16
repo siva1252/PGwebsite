@@ -3,7 +3,8 @@ import { brandLine, brandTag, enquireCta, navLinks } from '../../content/site'
 import type { Pg } from '../../data/pgs'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
-const SECTION_IDS = navLinks.map((link) => link.href.slice(1))
+/** Contact is tracked too, so Facilities stops being current once the form is reached. */
+const SECTION_IDS = [...navLinks, enquireCta].map((link) => link.href.slice(1))
 
 const navLinkFrom = (target: EventTarget | null) =>
   target instanceof Element ? target.closest<HTMLElement>('.cs-nav-link') : null
@@ -166,7 +167,11 @@ export function Header({ pg }: { pg: Pg }) {
           </ul>
         </nav>
 
-        <a className="cs-header__cta cs-btn cs-btn--primary cs-nowrap" href={enquireCta.href}>
+        <a
+          className="cs-header__cta cs-btn cs-btn--primary cs-nowrap"
+          href={enquireCta.href}
+          aria-current={enquireCta.href === activeHref ? 'location' : undefined}
+        >
           {enquireCta.label}
         </a>
 

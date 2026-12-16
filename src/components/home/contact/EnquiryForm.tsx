@@ -166,7 +166,7 @@ export function EnquiryForm({ pg, roomRequest }: { pg: Pg; roomRequest: RoomRequ
     ) : null
 
   return (
-    <form ref={formRef} className="cs-contact-form" onSubmit={handleSubmit} noValidate aria-busy={submitting}>
+    <form ref={formRef} className="cs-contact-form" data-rise="group" onSubmit={handleSubmit} noValidate aria-busy={submitting}>
       {/* Spam trap: hidden from people and assistive tech, often filled by bots. */}
       <div className="cs-visually-hidden" aria-hidden="true">
         <label htmlFor={id('website')}>Website</label>
