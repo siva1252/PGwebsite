@@ -53,31 +53,38 @@ export function PgHero({ pg, onBook }: { pg: Pg; onBook: StartBooking }) {
         <form className="cs-quickbar" onSubmit={submit} aria-label="Check room availability">
           <label className="cs-quickbar__field">
             <span className="cs-quickbar__label">Check-in</span>
-            <input
-              type="date"
-              min={todayIso()}
-              value={checkIn}
-              onChange={(event) => changeCheckIn(event.target.value)}
-            />
+            <span className="cs-quickbar__date" data-empty={!checkIn}>
+              <input
+                type="date"
+                min={todayIso()}
+                value={checkIn}
+                onChange={(event) => changeCheckIn(event.target.value)}
+              />
+            </span>
           </label>
           <label className="cs-quickbar__field">
             <span className="cs-quickbar__label">Check-out</span>
-            <input
-              type="date"
-              min={checkIn ? addDays(checkIn, 1) : todayIso()}
-              value={checkOut}
-              onChange={(event) => setCheckOut(event.target.value)}
-            />
+            <span className="cs-quickbar__date" data-empty={!checkOut}>
+              <input
+                type="date"
+                min={checkIn ? addDays(checkIn, 1) : todayIso()}
+                value={checkOut}
+                onChange={(event) => setCheckOut(event.target.value)}
+              />
+            </span>
           </label>
           <label className="cs-quickbar__field">
             <span className="cs-quickbar__label">Room type</span>
-            <select value={roomId} onChange={(event) => setRoomId(event.target.value)}>
-              {pg.rooms.map((room) => (
-                <option key={room.id} value={room.id}>
-                  {room.name}
-                </option>
-              ))}
-            </select>
+            <span className="cs-quickbar__select">
+              <select value={roomId} onChange={(event) => setRoomId(event.target.value)}>
+                {pg.rooms.map((room) => (
+                  <option key={room.id} value={room.id}>
+                    {room.name}
+                  </option>
+                ))}
+              </select>
+              <Icon name="chevronDown" />
+            </span>
           </label>
           <button type="submit" className="cs-btn cs-btn--primary cs-quickbar__submit">
             Check availability

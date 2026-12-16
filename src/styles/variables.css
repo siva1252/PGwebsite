@@ -14,7 +14,7 @@
   --cs-font-body: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   /* Type scale (≈1.6) */
-  --cs-text-xs: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
+  --cs-text-xs: 0.75rem;
   --cs-text-sm: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);
   --cs-text-base: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
   --cs-text-md: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);

@@ -5,13 +5,15 @@ import type { Pg } from '../data/pgs'
  * between PGs lives in `data/pgs.ts`; this file holds the shared wording.
  */
 
-/** In page order: the room prices come straight after the hero. */
+/**
+ * In page order: the room prices come straight after the hero. Contact is not
+ * here because the header's "Enquire now" button already leads to it.
+ */
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Rooms', href: '#residences' },
   { label: 'About', href: '#about' },
   { label: 'Facilities', href: '#facilities' },
-  { label: 'Contact', href: '#contact' },
 ] as const
 
 export const enquireCta = { label: 'Enquire now', href: '#contact' } as const
@@ -24,8 +26,14 @@ export const roomsContent = {
   heading: 'Choose your room',
   intro: 'Monthly rent includes breakfast and dinner.',
   detailsLabel: 'See room details',
-  moreLabel: (hidden: number) => `Show ${hidden} more room${hidden === 1 ? '' : 's'}`,
-  fewerLabel: 'Show fewer rooms',
+  moreLabel: 'Show more',
+  fewerLabel: 'Show less',
+  /** Fills the third place in the row when a PG has only two rooms. */
+  visit: {
+    heading: 'See the rooms before you decide',
+    text: 'Come and look around the PG. We will show you the rooms, the kitchen and the common areas.',
+    label: 'Schedule a visit',
+  },
   photoNote: 'Sample photos. Pictures of the actual rooms are coming soon.',
 }
 
@@ -54,9 +62,12 @@ export const contactContent = {
 }
 
 export const footerContent = {
-  pageHeading: 'On this page',
-  pgsHeading: 'Our PGs',
-  allPgsLabel: 'See all PGs',
+  pageHeading: 'Explore',
+  pgsHeading: 'Our residences',
+  contactHeading: 'Get in touch',
+  contactLink: { label: 'Contact', href: '#contact' },
+  allPgsLabel: 'View all residences',
+  topLabel: 'Back to top',
   mapsLabel: 'Open in Google Maps',
 }
 
