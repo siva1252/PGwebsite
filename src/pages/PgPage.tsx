@@ -1,10 +1,10 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { ScrollTrigger } from '../animations/gsap'
 import { usePageAnimation } from '../animations/usePageAnimation'
+import { ScrollArrow } from '../components/common/ScrollArrow'
 import { WhatsAppFloat } from '../components/common/WhatsAppFloat'
 import { AboutSection } from '../components/home/about/AboutSection'
-import { ContactLocation } from '../components/home/contact/ContactLocation'
 import { ContactSection } from '../components/home/contact/ContactSection'
 import type { RoomRequest } from '../components/home/contact/EnquiryForm'
 import { FacilitiesSection } from '../components/home/facilities/FacilitiesSection'
@@ -18,7 +18,7 @@ import { formatDate } from '../services/booking'
 
 /**
  * `/pg/:slug` — one PG on one scrolling page: the photo hero with its booking
- * bar, room prices, then About, Facilities, Contact and the map.
+ * bar, room prices, then About, Facilities, and Contact with the map and form.
  */
 export function PgPage() {
   const { slug } = useParams()
@@ -34,7 +34,7 @@ function useInitialScroll() {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
     if (!hash) return
-    // After pinned sections have measured themselves, so the offset is right.
+    // After the first layout, so the offset is right.
     const frame = requestAnimationFrame(() => {
       ScrollTrigger.refresh()
       document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
@@ -66,8 +66,13 @@ function PgView({ pg }: { pg: Pg }) {
 
   const startBooking = useCallback<StartBooking>((request) => {
     setRoomRequest({ roomId: request.roomId, message: bookingMessage(request), nonce: Date.now() })
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
   }, [])
+
+  // Runs after the room dialog has closed: closing returns focus to the room,
+  // which would otherwise cancel this scroll.
+  useEffect(() => {
+    if (roomRequest) document.getElementById('contact')?.scrollIntoView()
+  }, [roomRequest])
 
   return (
     <div className="cs-shell">
@@ -77,12 +82,12 @@ function PgView({ pg }: { pg: Pg }) {
           <PgHero pg={pg} onBook={startBooking} />
           <PgRooms pg={pg} onBook={startBooking} />
         </div>
-        <AboutSection pg={pg} />
+        <AboutSection pg={pg} onBook={startBooking} />
         <FacilitiesSection pg={pg} />
         <ContactSection pg={pg} roomRequest={roomRequest} />
-        <ContactLocation pg={pg} />
       </main>
       <Footer pg={pg} />
+      <ScrollArrow />
       <WhatsAppFloat pg={pg} />
     </div>
   )

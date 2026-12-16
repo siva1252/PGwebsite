@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent } from 'react'
-import { Link } from 'react-router'
-import { allPgsLabel, brandLine, brandTag, enquireCta, navLinks } from '../../content/site'
+import { brandLine, brandTag, enquireCta, navLinks } from '../../content/site'
 import type { Pg } from '../../data/pgs'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
 const SECTION_IDS = navLinks.map((link) => link.href.slice(1))
-const SECTION_ALIASES = { location: 'contact' }
 
 const navLinkFrom = (target: EventTarget | null) =>
   target instanceof Element ? target.closest<HTMLElement>('.cs-nav-link') : null
@@ -21,7 +19,7 @@ export function Header({ pg }: { pg: Pg }) {
   const focusedRef = useRef<HTMLElement | null>(null)
   const pointerPressRef = useRef(false)
 
-  const activeSection = useActiveSection(SECTION_IDS, { aliases: SECTION_ALIASES })
+  const activeSection = useActiveSection(SECTION_IDS)
   const activeHref = activeSection ? `#${activeSection}` : null
 
   const placeIndicator = useCallback(() => {
@@ -157,20 +155,11 @@ export function Header({ pg }: { pg: Pg }) {
           >
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
-                  className="cs-nav-link"
-                  href={link.href}
-                  aria-current={link.href === activeHref ? 'location' : undefined}
-                >
+                <a className="cs-nav-link" href={link.href} aria-current={link.href === activeHref ? 'location' : undefined}>
                   {link.label}
                 </a>
               </li>
             ))}
-            <li>
-              <Link className="cs-nav-link" to="/">
-                {allPgsLabel}
-              </Link>
-            </li>
             <li className="cs-nav-indicator-track" aria-hidden="true">
               <span ref={indicatorRef} className="cs-nav-indicator" />
             </li>
@@ -179,9 +168,6 @@ export function Header({ pg }: { pg: Pg }) {
 
         <a className="cs-header__cta cs-btn cs-btn--primary cs-nowrap" href={enquireCta.href}>
           {enquireCta.label}
-          <span className="cs-btn__arrow" aria-hidden="true">
-            ↗
-          </span>
         </a>
 
         <button
@@ -219,18 +205,10 @@ export function Header({ pg }: { pg: Pg }) {
                 </a>
               </li>
             ))}
-            <li>
-              <Link className="cs-menu-link" to="/">
-                {allPgsLabel}
-              </Link>
-            </li>
           </ul>
         </nav>
         <a className="cs-btn cs-btn--primary cs-btn--block" href={enquireCta.href} onClick={closeMenu}>
           {enquireCta.label}
-          <span className="cs-btn__arrow" aria-hidden="true">
-            ↗
-          </span>
         </a>
       </div>
     </header>

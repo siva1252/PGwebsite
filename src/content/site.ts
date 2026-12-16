@@ -14,68 +14,50 @@ export const navLinks = [
   { label: 'Contact', href: '#contact' },
 ] as const
 
-export const allPgsLabel = 'All PGs'
-export const enquireCta = { label: 'Enquire Now', href: '#contact' } as const
+export const enquireCta = { label: 'Enquire now', href: '#contact' } as const
 
 /** "RAMANAREDDY PG" style lockup line for the header and footer wordmark. */
 export const brandLine = (pg: Pg) => pg.name.toUpperCase()
 export const brandTag = 'PG ACCOMMODATION'
 
-export const aboutContent = (pg: Pg) => ({
-  eyebrow: '03 / A LITTLE ABOUT US',
-  storyLabel: 'MORE THAN ACCOMMODATION',
-  storyHeading: 'A place that feels right.',
-  cta: { label: 'See the facilities', href: '#facilities' },
-  statement: 'Good living begins with feeling at home.',
-  nextLabel: 'FIND YOUR SPACE',
-  nextHeading:
-    pg.rooms.length === 1
-      ? 'One room type. One welcoming home.'
-      : `${pg.rooms.length} room types. One welcoming home.`,
-  nextDescription: `Compare the rooms at ${pg.name}, with the monthly rent shown on every room.`,
-  nextCta: { label: 'Explore the rooms', href: '#residences' },
-  photoNote: 'Sample photography — real photos coming soon',
-})
+export const roomsContent = {
+  heading: 'Choose your room',
+  intro: 'Monthly rent includes breakfast and dinner.',
+  detailsLabel: 'See room details',
+  moreLabel: (hidden: number) => `Show ${hidden} more room${hidden === 1 ? '' : 's'}`,
+  fewerLabel: 'Show fewer rooms',
+  photoNote: 'Sample photos. Pictures of the actual rooms are coming soon.',
+}
+
+export const aboutContent = {
+  visitLabel: 'Schedule a visit',
+  photoNote: 'Sample photos. Pictures of the actual building are coming soon.',
+}
 
 export const facilitiesContent = {
-  eyebrow: '04 / THE LIVING EXPERIENCE',
-  headingLines: ['Everything you need', 'for everyday living.'] as const,
-  description: (pg: Pg) =>
-    `Thoughtfully arranged spaces and everyday conveniences that make living at ${pg.name} comfortable.`,
-  scrollHint: 'Scroll to explore',
-  swipeHint: 'Swipe to explore',
-  exploreLabel: 'Explore',
-  closeLabel: 'Close',
-  photoNote: 'Sample photography — facility photos coming soon',
+  heading: 'Food and facilities',
+  mealsHeading: 'Meal timings',
+  othersHeading: 'Also at the PG',
+  goodToKnowHeading: 'Good to know',
+  photoNote: 'Sample photos. Pictures of the actual facilities are coming soon.',
 }
 
 export const contactContent = {
-  eyebrow: '05 / GET IN TOUCH',
-  headingLines: ['Let’s find a room', 'that feels like yours.'] as const,
+  heading: 'Contact us',
   description: (pg: Pg) =>
-    `Looking for a PG in ${pg.location.split(',')[0]}? We’d be happy to show you around ${pg.name} and help you pick the right room.`,
-  closing: 'We look forward to welcoming you.',
-  formEyebrow: 'SEND AN ENQUIRY',
-  formHeadingLines: ['Tell us what', 'you’re looking for.'] as const,
-  generalOption: 'General enquiry / Help me choose',
-  submitLabel: 'SEND ENQUIRY',
-  submittingLabel: 'SENDING',
-  whatsappLabel: 'ENQUIRE VIA WHATSAPP',
-}
-
-export const locationContent = {
-  eyebrow: 'HOW TO FIND US',
-  heading: (pg: Pg) => `Visit ${pg.name}.`,
+    `Ask about a room at ${pg.name} or fix a time to visit. Send the form and we will get back to you.`,
+  generalOption: 'Not sure yet',
+  submitLabel: 'Send enquiry',
+  submittingLabel: 'Sending…',
+  whatsappLabel: 'Send on WhatsApp',
   directionsLabel: 'Open in Google Maps',
 }
 
 export const footerContent = {
-  exploreHeading: 'Explore',
+  pageHeading: 'On this page',
   pgsHeading: 'Our PGs',
   allPgsLabel: 'See all PGs',
-  contactHeading: 'Get in Touch',
   mapsLabel: 'Open in Google Maps',
-  backToTop: 'Back to top',
 }
 
 export const whatsappQuickContent = {

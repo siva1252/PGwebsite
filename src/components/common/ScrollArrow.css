@@ -1,0 +1,68 @@
+.cs-scroll-arrow {
+  --cs-scroll-arrow-edge: clamp(1rem, 2.5vw, 2rem);
+
+  position: fixed;
+  right: max(var(--cs-scroll-arrow-edge), env(safe-area-inset-right));
+  bottom: max(var(--cs-scroll-arrow-edge), env(safe-area-inset-bottom));
+  /* Below the WhatsApp panel (30), which opens over it. */
+  z-index: 29;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-media);
+  background: var(--cs-bg-primary);
+  color: var(--cs-text-primary);
+  box-shadow: 0 10px 28px -14px rgb(41 40 32 / 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.25s var(--cs-ease),
+    transform 0.25s var(--cs-ease),
+    visibility 0.25s,
+    background-color 0.25s var(--cs-ease),
+    color 0.25s var(--cs-ease);
+}
+
+.cs-scroll-arrow.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.cs-scroll-arrow--raised {
+  bottom: calc(max(var(--cs-scroll-arrow-edge), env(safe-area-inset-bottom)) + 4.25rem);
+}
+
+.cs-scroll-arrow:hover {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--cs-white);
+}
+
+.cs-scroll-arrow:focus-visible {
+  outline: none;
+  box-shadow: var(--cs-focus-ring);
+}
+
+@media (max-width: 600px) {
+  .cs-scroll-arrow {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-scroll-arrow {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .cs-scroll-arrow {
+    display: none;
+  }
+}

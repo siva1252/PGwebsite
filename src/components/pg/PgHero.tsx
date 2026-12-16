@@ -36,7 +36,7 @@ export function PgHero({ pg, onBook }: { pg: Pg; onBook: StartBooking }) {
 
       <div className="cs-cover__content">
         <p className="cs-cover__place" data-anim-item>
-          <Icon name="pin" /> {pg.location}
+          {pg.location}
         </p>
         <h1 id={`${id}-title`} className="cs-cover__title">
           <MaskedLine>{pg.name}</MaskedLine>
