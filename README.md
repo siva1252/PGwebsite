@@ -31,3 +31,7 @@ All PG content (names, rooms, rent, facilities, food timings, photos) lives in `
 Add, remove or edit a PG there; no component changes needed. Contact numbers and email come from `.env.local` (see `.env.example`).
 
 Rent figures, the Ramanareddy PG and Sai Residency PG details, and all photographs are placeholders until the client confirms them.
+
+## Deploy
+
+Hosted on Vercel from the `main` branch.
